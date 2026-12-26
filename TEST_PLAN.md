@@ -42,7 +42,7 @@ claude plugin validate --strict plugin
 | `plugin/hooks/hooks.json` の登録 | 本物の Claude Code が要るので、手で確かめる。`CLAUDE_CLIENT_PRESENCE_FILE=<目印> claude --plugin-dir plugin` で起動し、古い目印がツールの呼び出しの前に消えることを見る |
 | 通知が来ること、省かれること | スマホの Claude アプリでしか見えないので、手で確かめる |
 | 呼び出しの後に古くなった目印 | フックは呼び出しの前にしか動かず、残るのは仕様（`SPEC.md` の「プラグイン」節）。残った目印で通知が省かれることは確かめていない |
-| Windows の Git Bash | Windows の実機が要るので、手で確かめる。Windows の形式のパスで、古い目印が消え、新しい目印が残ることを見る |
+| Windows の Git Bash | Windows の実機が要るので、手で確かめる。Windows の Claude Code を `--plugin-dir` で起動し、`CLAUDE_CLIENT_PRESENCE_FILE` に Windows の形式のパスを渡して、ツールの呼び出しで古い目印が消え、新しい目印が残ることを見る |
 | Git Bash の無い Windows | 確かめられる環境が無い。フックが失敗しても、ツールの呼び出しが止まらないこと（`onFailure`）は、公式の文書だけが根拠 |
 | 期限の境目（ちょうど 60 秒） | 実行の遅れで結果が変わるので、50 秒と 65 秒で確かめる |
 | macOS | 確かめられる環境が無い |

@@ -36,6 +36,8 @@ PreToolUse のフックを 1 つ登録する。`matcher` を書かず、すべ�
 
 ## 対応する環境
 
+必要な Claude Code のバージョンは、公式の文書によると、[`CLAUDE_CLIENT_PRESENCE_FILE`](https://code.claude.com/docs/en/env-vars) が 2.1.181 以降、[`onFailure`](https://code.claude.com/docs/en/hooks) が 2.1.295 以降。動作を確かめたのは 2.1.358 だけ。
+
 | 環境 | フック |
 | --- | --- |
 | Linux（WSL を含む） | 対応 |
