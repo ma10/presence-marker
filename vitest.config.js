@@ -4,5 +4,9 @@ export default defineConfig({
   test: {
     globals: true,
     include: ['tests/**/*.test.js'],
+    coverage: {
+      provider: 'v8',
+      include: ['vscode-extension/**/*.js'],
+    },
   },
 });
