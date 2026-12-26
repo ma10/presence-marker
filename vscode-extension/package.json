@@ -1,6 +1,62 @@
 {
   "name": "presence-marker",
+  "displayName": "Presence Marker",
+  "description": "Keeps a marker file while you are using your Windows PC, so Claude Code can skip mobile notifications",
   "version": "0.1.0",
+  "publisher": "ma10",
   "license": "MIT",
-  "type": "commonjs"
+  "type": "commonjs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ma10/presence-marker.git",
+    "directory": "vscode-extension"
+  },
+  "engines": {
+    "vscode": "^1.151.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./extension.js",
+  "extensionKind": [
+    "ui"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "configuration": {
+      "title": "Presence Marker",
+      "properties": {
+        "presenceMarker.idleMinutes": {
+          "type": "number",
+          "default": 5,
+          "minimum": 2,
+          "scope": "application",
+          "order": 1,
+          "markdownDescription": "Minutes without keyboard or mouse input after which you count as away."
+        },
+        "presenceMarker.path": {
+          "type": "string",
+          "default": "/run/user/1000/claude-client-present",
+          "scope": "machine",
+          "order": 2,
+          "markdownDescription": "Absolute path of the marker file on the remote host, for windows connected to WSL or SSH. Set it in the Remote settings of that host, to the same value as the `CLAUDE_CLIENT_PRESENCE_FILE` environment variable there."
+        },
+        "presenceMarker.localPath": {
+          "type": "string",
+          "default": "%LOCALAPPDATA%\\claude-client-present",
+          "scope": "machine",
+          "order": 3,
+          "markdownDescription": "Absolute path of the marker file on this PC, for windows without a remote connection. `%NAME%` is replaced with the environment variable. Point the `CLAUDE_CLIENT_PRESENCE_FILE` environment variable to the same file. Leave empty to do nothing in these windows."
+        }
+      }
+    }
+  }
 }
