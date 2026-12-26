@@ -1,7 +1,7 @@
 {
   "name": "presence-marker",
   "displayName": "Presence Marker",
-  "description": "Keeps a marker file while you are using your Windows PC, so Claude Code can skip mobile notifications",
+  "description": "%description%",
   "version": "0.1.0",
   "publisher": "ma10",
   "license": "MIT",
@@ -18,6 +18,7 @@
     "Other"
   ],
   "main": "./extension.js",
+  "l10n": "./l10n",
   "extensionKind": [
     "ui"
   ],
@@ -40,21 +41,21 @@
           "minimum": 2,
           "scope": "application",
           "order": 1,
-          "markdownDescription": "Minutes without keyboard or mouse input after which you count as away."
+          "markdownDescription": "%idleMinutes%"
         },
         "presenceMarker.path": {
           "type": "string",
           "default": "/run/user/1000/claude-client-present",
           "scope": "machine",
           "order": 2,
-          "markdownDescription": "Absolute path of the marker file on the remote host, for windows connected to WSL or SSH. Set it in the Remote settings of that host, to the same value as the `CLAUDE_CLIENT_PRESENCE_FILE` environment variable there."
+          "markdownDescription": "%path%"
         },
         "presenceMarker.localPath": {
           "type": "string",
           "default": "%LOCALAPPDATA%\\claude-client-present",
           "scope": "machine",
           "order": 3,
-          "markdownDescription": "Absolute path of the marker file on this PC, for windows without a remote connection. `%NAME%` is replaced with the environment variable. Point the `CLAUDE_CLIENT_PRESENCE_FILE` environment variable to the same file. Leave empty to do nothing in these windows."
+          "markdownDescription": "%localPath%"
         }
       }
     }
