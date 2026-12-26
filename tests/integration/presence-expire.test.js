@@ -19,7 +19,8 @@ afterEach(() => {
 });
 
 function runHook(marker) {
-  const env = { ...process.env };
+  // LC_ALL のロケールがマシンに無いと、bash 自身が stderr に警告を出すので固定する
+  const env = { ...process.env, LC_ALL: 'C' };
   delete env.CLAUDE_CLIENT_PRESENCE_FILE;
   if (marker !== undefined) env.CLAUDE_CLIENT_PRESENCE_FILE = marker;
   const { status, stdout, stderr } = spawnSync('bash', [hook], { env, encoding: 'utf8', input: '{}' });
