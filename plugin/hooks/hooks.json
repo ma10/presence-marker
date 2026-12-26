@@ -1,0 +1,17 @@
+{
+  "description": "更新が止まった在席の目印を、ツールの呼び出しの前に消す",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/presence-expire.sh\"",
+            "timeout": 5,
+            "onFailure": "continue"
+          }
+        ]
+      }
+    ]
+  }
+}
