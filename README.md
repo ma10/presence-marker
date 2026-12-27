@@ -2,7 +2,7 @@
 
 [日本語](README.ja.md)
 
-Keeps a marker file while you are using your Windows PC, so that Claude Code can tell you are at your desk and skip push notifications for questions and permission prompts, both in the Claude mobile app and from claude.ai in your browser. It works with Claude Code running on a remote host (WSL or SSH) or on the PC itself.
+Keeps a marker file while you are using your Windows PC, so that Claude Code can tell you are at your desk and skip push notifications for questions and permission prompts. It works with Claude Code running on a remote host (WSL or SSH) or on the PC itself.
 
 It has two parts:
 
