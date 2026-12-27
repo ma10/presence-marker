@@ -38,7 +38,7 @@ mise exec -- npm run package
 
 ## 2. テストファイルと対象
 
-テストの数は書かない。`npx vitest list` で確かめる。
+テストの数は書かない。`npx vitest list --no-static-parse` で確かめる（付けないと、`it.each` は 1 行にまとまり、`it.skipIf` のテストは出ない）。
 
 | ファイル | 対象と検証内容 |
 | --- | --- |
