@@ -30,7 +30,7 @@ mise exec -- npm run package
 | テスト | 走る条件 |
 | --- | --- |
 | 「消せなくても、出力なしで成功する」 | root 以外で動かしたとき。root は権限によらず消せるので、失敗を再現できない |
-| 「本物の PowerShell が無操作のミリ秒を返し、dispose で終わる」 | `powershell.exe` を動かせるとき（Windows か WSL） |
+| 「本物の PowerShell が無操作のミリ秒を返し、dispose で終わる」、「本物の PowerShell が準備に失敗すると、問い合わせが失敗する」 | `powershell.exe` を動かせるとき（Windows か WSL） |
 
 ### 1.4 ルール
 
@@ -43,7 +43,7 @@ mise exec -- npm run package
 | ファイル | 対象と検証内容 |
 | --- | --- |
 | `tests/unit/presence.test.js` | `vscode-extension/presence.js`。応答の解釈（時刻の折り返しを含む）、`idleMinutes` の補正、更新するかどうかの境目、置き場所の決め方（接続先のあるウィンドウと無いウィンドウ、無効なパス） |
-| `tests/integration/idle-query.test.js` | `vscode-extension/idle-query.js`。問い合わせと応答の対応、分かれて届いた 1 行、起動の失敗、途中の終了、本物の PowerShell の応答と終了 |
+| `tests/integration/idle-query.test.js` | `vscode-extension/idle-query.js`。問い合わせと応答の対応、分かれて届いた 1 行、起動の失敗、途中の終了、本物の PowerShell の応答と終了、準備（`Add-Type`）の失敗 |
 | `tests/integration/presence-expire.test.js` | `plugin/hooks/presence-expire.sh`。期限切れと未来の日時のマーカーを消すこと、期限内のマーカーを残すこと、空白・日本語・記号を含むパス、シンボリックリンク、ディレクトリー、環境変数やマーカーが無い場合。どの場合も、出力なしの終了コード 0 で終わること |
 
 ## 3. 既知のギャップ

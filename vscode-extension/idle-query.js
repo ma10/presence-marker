@@ -5,8 +5,10 @@ const path = require('node:path');
 const readline = require('node:readline');
 
 // 標準入力の 1 行ごとに、最後のキーボードかマウスの操作からのミリ秒を 1 行返す。
-// 標準入力が閉じると終わるので、VS Code が異常終了してもプロセスは残らない
+// 標準入力が閉じると終わるので、VS Code が異常終了してもプロセスは残らない。
+// Add-Type に失敗したまま応答を待たせないよう、エラーが出たら終わる
 const SCRIPT = `
+$ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 Add-Type -Namespace P -Name I -MemberDefinition '[StructLayout(LayoutKind.Sequential)] public struct L { public uint s; public uint t; } [DllImport("user32.dll")] public static extern bool GetLastInputInfo(ref L l);'
 while ($null -ne [Console]::In.ReadLine()) {

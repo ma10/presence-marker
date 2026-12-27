@@ -19,6 +19,7 @@ function createQuery(...args) {
 const createNodeQuery = (script) => createQuery(process.execPath, ['-e', script]);
 
 afterEach(async () => {
+  vi.unstubAllEnvs();
   for (const query of open.splice(0)) {
     query.dispose();
     await query.closed;
@@ -65,6 +66,16 @@ describe('IdleQuery', () => {
 
     expect(answers).toEqual([expect.stringMatching(/^-?\d+$/), expect.stringMatching(/^-?\d+$/)]);
     await expect(query.ask()).rejects.toThrow('exit code 0');
+  }, 20_000);
+
+  it.skipIf(!hasPowerShell)('本物の PowerShell が準備に失敗すると、問い合わせが失敗する', async () => {
+    // Add-Type は、一時フォルダーに書けないと失敗する。WSLENV は、WSL から Windows に渡す変数の一覧
+    vi.stubEnv('TEMP', 'Q:\\none');
+    vi.stubEnv('TMP', 'Q:\\none');
+    vi.stubEnv('WSLENV', 'TEMP:TMP');
+    const query = createQuery('powershell.exe');
+
+    await expect(query.ask()).rejects.toThrow('exit code 1');
   }, 20_000);
 });
 
