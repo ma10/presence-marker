@@ -7,9 +7,12 @@
     "node": ">=22.12"
   },
   "scripts": {
-    "test": "vitest run"
+    "test": "vitest run",
+    "package": "cp LICENSE README.md vscode-extension/ && cd vscode-extension && vsce package --no-dependencies --out .."
   },
   "devDependencies": {
+    "@vitest/coverage-v8": "^5.1.2",
+    "@vscode/vsce": "^4.1.1",
     "vitest": "^5.1.2"
   }
 }

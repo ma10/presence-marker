@@ -1,0 +1,69 @@
+{
+  "name": "presence-marker",
+  "displayName": "Presence Marker",
+  "description": "%description%",
+  "version": "0.1.0",
+  "publisher": "ma10",
+  "license": "MIT",
+  "type": "commonjs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ma10/presence-marker.git",
+    "directory": "vscode-extension"
+  },
+  "engines": {
+    "vscode": "^1.151.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./extension.js",
+  "l10n": "./l10n",
+  "files": [
+    "LICENSE",
+    "*.js",
+    "l10n",
+    "package.nls*.json"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "configuration": {
+      "title": "Presence Marker",
+      "properties": {
+        "presenceMarker.idleMinutes": {
+          "type": "number",
+          "default": 5,
+          "minimum": 2,
+          "scope": "application",
+          "order": 1,
+          "markdownDescription": "%idleMinutes%"
+        },
+        "presenceMarker.path": {
+          "type": "string",
+          "default": "/run/user/1000/claude-client-present",
+          "scope": "machine",
+          "order": 2,
+          "markdownDescription": "%path%"
+        },
+        "presenceMarker.localPath": {
+          "type": "string",
+          "default": "%LOCALAPPDATA%\\claude-client-present",
+          "scope": "machine",
+          "order": 3,
+          "markdownDescription": "%localPath%"
+        }
+      }
+    }
+  }
+}
