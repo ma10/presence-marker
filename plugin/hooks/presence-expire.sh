@@ -4,6 +4,7 @@
 # ツールの実行を止めず、出力も解釈されないよう、何が起きても何も出力せず、終了コード 0 で終わる。
 # （LC_ALL のロケールが無いときの警告は、このスクリプトでなく、bash が起動時に stderr に出す）
 
+# 変えるときは、vscode-extension/ の presence.js の EXPIRE_MS と、extension.js の INTERVAL_MS も合わせる
 max_age=60
 
 marker="${CLAUDE_CLIENT_PRESENCE_FILE:-}"
