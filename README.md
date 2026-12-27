@@ -75,7 +75,11 @@ Do the same with any other path you can write to if the host has no `/run/user/<
 
 ### 4. Check that it works
 
-Open a folder in VS Code and keep using your PC. The marker file should appear, and its modification time should change every 20 seconds. If it does not, open the Output panel and choose **Presence Marker** to see why.
+Check all three parts:
+
+- **Extension**: open a folder in VS Code and keep using your PC. The marker file should appear, and its modification time should change every 20 seconds. If it does not, open the Output panel and choose **Presence Marker** to see why.
+- **Plugin**: run `claude plugin list` on the machine where Claude Code runs. It should show `presence-marker@presence-marker` as `enabled`. Without the plugin, nothing removes an old marker file, and notifications stop coming even when you are away.
+- **Marker file path**: ask Claude Code to run `echo "$CLAUDE_CLIENT_PRESENCE_FILE"`. It should print the path from step 3.
 
 You get notifications again for questions and permission prompts that appear more than about 5 minutes after your last keyboard or mouse input. To change that time, set `presenceMarker.idleMinutes` in your user settings.
 
