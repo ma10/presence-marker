@@ -52,7 +52,7 @@ mise exec -- npm run package
 | --- | --- |
 | `vscode-extension/extension.js` | 本物の VS Code が要るので、手で確かめる（下の「拡張の確かめ方」） |
 | `plugin/hooks/hooks.json` の登録 | 本物の Claude Code が要るので、手で確かめる。`CLAUDE_CLIENT_PRESENCE_FILE=<マーカー> claude --plugin-dir plugin` で起動し、古いマーカーがツールの呼び出しの前に消えることを見る |
-| 通知が来ること、省かれること | スマホの Claude アプリでしか見えないので、手で確かめる |
+| 通知が来ること、省かれること | スマートフォンの Claude アプリとブラウザーでしか見えないので、手で確かめる |
 | 呼び出しの後に古くなったマーカー | フックは呼び出しの前にしか動かず、残るのは仕様（`SPEC.md` の「プラグイン」節）。残ったマーカーで通知が省かれることは確かめていない |
 | Windows の Git Bash | Windows の実機が要るので、手で確かめる。Windows の Claude Code を `--plugin-dir` で起動し、`CLAUDE_CLIENT_PRESENCE_FILE` に Windows の形式のパスを渡して、ツールの呼び出しで古いマーカーが消え、新しいマーカーが残ることを見る |
 | Git Bash の無い Windows | 確かめられる環境が無い。フックが失敗しても、ツールの呼び出しが止まらないこと（`onFailure`）は、公式の文書だけが根拠 |

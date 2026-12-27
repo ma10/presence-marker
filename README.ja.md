@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-手元の Windows PC を操作している間、マーカーファイルを置きます。Claude Code は、マーカーがあれば席にいると判断し、質問と許可待ちのスマホ通知を省きます。Claude Code は、接続先（WSL または SSH）で動いていても、手元の PC で動いていても構いません。
+手元の Windows PC を操作している間、マーカーファイルを置きます。Claude Code は、マーカーがあれば席にいると判断し、質問と許可待ちのプッシュ通知を省きます。スマートフォンの Claude アプリへの通知も、ブラウザーの claude.ai からの通知も止まります。Claude Code は、接続先（WSL または SSH）で動いていても、手元の PC で動いていても構いません。
 
 次の 2 つで構成します。
 
@@ -15,7 +15,7 @@
 
 - Windows の PC と、VS Code 1.151 以降。ほかの OS の PC では、拡張は何もしません。
 - Claude Code 2.1.295 以降と、ターミナルで使える `claude` コマンド。VS Code の Claude Code 拡張だけではこのコマンドは入らないので、[CLI](https://code.claude.com/docs/en/setup) も入れます。Windows で動かすなら、[Git for Windows](https://git-scm.com/downloads/win) に入っている Git Bash も要ります。
-- Claude Code の[スマホ通知](https://code.claude.com/docs/en/remote-control#mobile-push-notifications)の設定が済んでいること。
+- Claude Code の[プッシュ通知](https://code.claude.com/docs/en/remote-control#mobile-push-notifications)の設定が済んでいること。
 
 ## 導入
 

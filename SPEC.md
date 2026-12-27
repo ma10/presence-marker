@@ -1,8 +1,10 @@
 # presence-marker の仕様
 
-手元の Windows PC を操作している間だけマーカーファイルを置き、Claude Code が質問と許可待ちのスマホ通知を省けるようにする。マーカーを置くのは VS Code 拡張、更新が止まったマーカーを消すのは Claude Code のプラグインで、通知を省くかどうかは Claude Code が決める。
+手元の Windows PC を操作している間だけマーカーファイルを置き、Claude Code が質問と許可待ちのプッシュ通知を省けるようにする。マーカーを置くのは VS Code 拡張、更新が止まったマーカーを消すのは Claude Code のプラグインで、通知を省くかどうかは Claude Code が決める。
 
 Claude Code は、接続先（WSL・SSH）で動いていても、手元の Windows で動いていてもよい。
+
+省かれる通知として[公式の文書](https://code.claude.com/docs/en/env-vars)にあるのは、スマートフォンへの通知だけ。PC の Chrome に届く claude.ai からの通知も省かれることを、Claude Code 2.1.358 の質問と許可待ちで確かめた。
 
 ## マーカー
 

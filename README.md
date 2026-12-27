@@ -2,7 +2,7 @@
 
 [日本語](README.ja.md)
 
-Keeps a marker file while you are using your Windows PC, so that Claude Code can tell you are at your desk and skip mobile push notifications for questions and permission prompts. It works with Claude Code running on a remote host (WSL or SSH) or on the PC itself.
+Keeps a marker file while you are using your Windows PC, so that Claude Code can tell you are at your desk and skip push notifications for questions and permission prompts, both in the Claude mobile app and from claude.ai in your browser. It works with Claude Code running on a remote host (WSL or SSH) or on the PC itself.
 
 It has two parts:
 
@@ -15,7 +15,7 @@ Claude Code itself decides whether to send a notification. It looks for the file
 
 - A Windows PC with VS Code 1.151 or later. On other systems the extension does nothing.
 - Claude Code 2.1.295 or later, with the `claude` command available in your terminal. The Claude Code extension for VS Code does not add that command, so [install the CLI](https://code.claude.com/docs/en/setup) too if you only have the extension. On Windows, Claude Code also needs Git Bash, which comes with [Git for Windows](https://git-scm.com/downloads/win).
-- [Mobile push notifications](https://code.claude.com/docs/en/remote-control#mobile-push-notifications) already set up in Claude Code.
+- [Push notifications](https://code.claude.com/docs/en/remote-control#mobile-push-notifications) already set up in Claude Code.
 
 ## Install
 
