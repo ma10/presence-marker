@@ -11,6 +11,17 @@ const EXPIRE_MS = 60_000;
 /** PowerShell の応答は、約 25 日ごとに折り返す 31 ビットの時刻の差 */
 const TICK_RANGE_MS = 2 ** 31;
 
+/** Claude Code 拡張が、チャットのタブに付ける種類の名前。VS Code は、この前に mainThreadWebview- を付けて返す */
+const CLAUDE_TAB_TYPE = 'claudeVSCodePanel';
+
+/**
+ * Claude のチャットのタブを見ているか。
+ * 名前は公開された約束ではないので、変われば false になり、通知が来る側に倒れる
+ */
+function isClaudeInFront({ focused, viewType }) {
+  return focused && typeof viewType === 'string' && viewType.endsWith(CLAUDE_TAB_TYPE);
+}
+
 /** PowerShell の応答の 1 行を、無操作のミリ秒にする。数値でなければ null */
 function parseIdleMs(line) {
   const text = line.trim();
@@ -70,4 +81,4 @@ function resolveTarget({ remoteName, folders, path, localPath, env }) {
   return { kind: 'local', path: expanded };
 }
 
-module.exports = { parseIdleMs, normalizeIdleMinutes, shouldRefresh, resolveTarget };
+module.exports = { isClaudeInFront, parseIdleMs, normalizeIdleMinutes, shouldRefresh, resolveTarget };

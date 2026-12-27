@@ -1,7 +1,27 @@
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { parseIdleMs, normalizeIdleMinutes, shouldRefresh, resolveTarget } = require('../../vscode-extension/presence.js');
+const {
+  isClaudeInFront,
+  parseIdleMs,
+  normalizeIdleMinutes,
+  shouldRefresh,
+  resolveTarget,
+} = require('../../vscode-extension/presence.js');
+
+describe('isClaudeInFront', () => {
+  it.each([
+    [true, 'mainThreadWebview-claudeVSCodePanel', true],
+    [true, 'claudeVSCodePanel', true],
+    [false, 'mainThreadWebview-claudeVSCodePanel', false],
+    [true, 'mainThreadWebview-claudePlanPreview', false],
+    [true, 'mainThreadWebview-claudeVSCodePanel2', false],
+    [true, '', false],
+    [true, undefined, false],
+  ])('ウィンドウの前面が %s、タブの種類が %j なら %s', (focused, viewType, expected) => {
+    expect(isClaudeInFront({ focused, viewType })).toBe(expected);
+  });
+});
 
 describe('parseIdleMs', () => {
   it.each([

@@ -3,7 +3,7 @@
   "owner": {
     "name": "Masafumi NAKANE"
   },
-  "description": "Claude Code plugin for presence-marker, which skips push notifications for questions and permission prompts while you are at your PC",
+  "description": "Claude Code plugin for presence-marker, which skips push notifications for questions and permission prompts while you are using a Claude Code chat tab in VS Code",
   "plugins": [
     {
       "name": "presence-marker",

@@ -2,14 +2,14 @@
 
 const vscode = require('vscode');
 const { IdleQuery, powershellPath } = require('./idle-query.js');
-const { parseIdleMs, normalizeIdleMinutes, shouldRefresh, resolveTarget } = require('./presence.js');
+const { isClaudeInFront, parseIdleMs, normalizeIdleMinutes, shouldRefresh, resolveTarget } = require('./presence.js');
 
 const { t } = vscode.l10n;
 
 /** フックがマーカーを消す期限（60 秒）に、1 回失敗しても間に合う間隔 */
 const INTERVAL_MS = 20_000;
 
-/** 操作している間、マーカーを更新し続ける。マーカーは消さない（消すのは Claude Code のプラグインのフック） */
+/** Claude のチャットのタブを前面にして操作している間、マーカーを更新し続ける。マーカーは消さない（消すのは Claude Code のプラグインのフック） */
 class PresenceMarker {
   #output;
   #timer;
@@ -64,6 +64,13 @@ class PresenceMarker {
           ? t('{0} is not an absolute path: {1}', setting, String(value))
           : t('{0} contains an unknown environment variable, {1}: {2}', setting, missingEnv, value),
       );
+      return;
+    }
+
+    const { state, tabGroups } = vscode.window;
+    const viewType = tabGroups.activeTabGroup.activeTab?.input?.viewType;
+    if (!isClaudeInFront({ focused: state.focused, viewType })) {
+      this.#report('info', t('No Claude tab in front. Stopped updating the marker file.'));
       return;
     }
 
