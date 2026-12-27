@@ -101,6 +101,7 @@ You get notifications again for questions and permission prompts that appear mor
 
 - Only notifications for questions and permission prompts are skipped.
 - Only chats in editor tabs count. If you use Claude Code only in the side bar or in a terminal, notifications come as usual. While a chat tab is in front, using the side bar or the terminal of the same window counts as using the chat.
+- While the diff tab that Claude Code opens to ask about an edit is in front, you count as away from the chat. If you look at it for more than about a minute, you may get notifications even though you are at your desk.
 - While you use one chat, notifications are skipped for all chats on the same machine, because they share one marker file.
 - Sessions started with `claude remote-control` (server mode) send notifications even while the marker file exists.
 - If the marker file is still there when a question or permission prompt appears, you may never get a notification for that one, however long you stay away. This applies to anything that appears within about a minute after you leave the Claude Code tab or within about 5 minutes after you stop using your PC, and to anything already on screen when the connection drops.
