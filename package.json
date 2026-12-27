@@ -8,7 +8,7 @@
   },
   "scripts": {
     "test": "vitest run",
-    "package": "cp LICENSE README.md vscode-extension/ && cd vscode-extension && vsce package --no-dependencies --out .."
+    "package": "cp LICENSE README.md vscode-extension/ && cd vscode-extension && vsce package --no-dependencies --githubBranch main --out .."
   },
   "devDependencies": {
     "@vitest/coverage-v8": "^5.1.2",

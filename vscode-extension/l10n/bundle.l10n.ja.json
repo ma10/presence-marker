@@ -1,5 +1,5 @@
 {
-  "The previous check has not finished yet. Skipping this one.": "前回の確認がまだ終わっていないので、今回は飛ばします。",
+  "The previous check has not finished yet. Skipping this one.": "前回の確認が終わっていないため、今回の確認は行いません。",
   "Could not update the marker file: {0}": "マーカーを更新できませんでした: {0}",
   "{0} is not an absolute path: {1}": "{0} が絶対パスではありません: {1}",
   "{0} contains an unknown environment variable, {1}: {2}": "{0} の環境変数 {1} がありません: {2}",
