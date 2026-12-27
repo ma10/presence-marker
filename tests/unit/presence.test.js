@@ -79,7 +79,7 @@ describe('resolveTarget', () => {
       expect(resolveTarget({ ...base, remoteName: 'wsl', folders })).toEqual({ kind: 'none' });
     });
 
-    it.each([[''], ['~/marker'], ['run/marker'], ['C:\\marker'], [null]])('path が %j なら無効にする', (path) => {
+    it.each([[''], ['~/marker'], ['run/marker'], ['C:\\marker'], [null], [['/run/marker']]])('path が %j なら無効にする', (path) => {
       const target = resolveTarget({ ...base, remoteName: 'ssh-remote', folders: [remote], path });
 
       expect(target).toEqual({ kind: 'invalid', setting: 'presenceMarker.path', value: path });
@@ -99,7 +99,7 @@ describe('resolveTarget', () => {
       expect(resolveTarget({ ...base, localPath: '' })).toEqual({ kind: 'none' });
     });
 
-    it.each([['marker'], ['\\marker'], ['C:marker'], ['\\\\server\\share\\marker'], ['/run/marker'], [null]])(
+    it.each([['marker'], ['\\marker'], ['C:marker'], ['\\\\server\\share\\marker'], ['/run/marker'], [null], [['C:\\marker']], [['C:\\a', 'b']]])(
       'localPath が %j なら無効にする',
       (localPath) => {
         const target = resolveTarget({ ...base, localPath });

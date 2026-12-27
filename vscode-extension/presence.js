@@ -62,10 +62,11 @@ function resolveTarget({ remoteName, folders, path, localPath, env }) {
   }
 
   if (localPath === '') return { kind: 'none' };
-  const { expanded, missingEnv } = expandEnv(String(localPath), env);
-  if (missingEnv !== undefined || !/^[A-Za-z]:[\\/]/.test(expanded)) {
-    return { kind: 'invalid', setting: 'presenceMarker.localPath', value: localPath, missingEnv };
-  }
+  const invalid = { kind: 'invalid', setting: 'presenceMarker.localPath', value: localPath };
+  if (typeof localPath !== 'string') return invalid;
+  const { expanded, missingEnv } = expandEnv(localPath, env);
+  if (missingEnv !== undefined) return { ...invalid, missingEnv };
+  if (!/^[A-Za-z]:[\\/]/.test(expanded)) return invalid;
   return { kind: 'local', path: expanded };
 }
 
