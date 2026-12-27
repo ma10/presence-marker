@@ -34,7 +34,7 @@ Claude Code は、接続先（WSL・SSH）で動いていても、手元の Wind
 | --- | --- | --- | --- |
 | `presenceMarker.idleMinutes` | 5 | `application` | 不在とみなすまでの分数。2 未満は 2、数値でなければ 5 として扱う |
 | `presenceMarker.path` | `/run/user/1000/claude-client-present` | `machine` | `/` で始まる絶対パス |
-| `presenceMarker.localPath` | `%LOCALAPPDATA%\claude-client-present` | `machine` | ドライブ文字で始まる絶対パス。`%NAME%` は環境変数の値に置き換える。空なら、接続先の無いウィンドウでは何もしない |
+| `presenceMarker.localPath` | `%LOCALAPPDATA%\claude-client-present` | `machine` | ドライブ文字で始まる絶対パス。`%NAME%` は環境変数の値に置き換え、無い環境変数を含めば無効にする。空なら、接続先の無いウィンドウでは何もしない |
 
 - どれも、開いたフォルダーの設定では変えられない。開いただけで、任意のファイルを上書きさせられるのを防ぐため
 - `machine` の設定は、接続先に引き継がれない。`path` は、接続先ごとの Remote 設定で変える
@@ -47,7 +47,7 @@ Claude Code は、接続先（WSL・SSH）で動いていても、手元の Wind
 
 | 状態 | 動作 |
 | --- | --- |
-| 置き場所が絶対パスでない | 書かない。PowerShell も起動しない |
+| 置き場所が絶対パスでないか、無い環境変数を含む | 書かない。PowerShell も起動しない |
 | 書き込みに失敗した | 次の回でやり直す |
 | 前の回の問い合わせか書き込みが終わっていない | 重ねて行わず、その回を飛ばす |
 | PowerShell が起動しない、無操作時間を調べる準備（`Add-Type`）に失敗した、途中で終わった | 起動し直さない。ウィンドウを再読み込みすると、もう一度起動する |

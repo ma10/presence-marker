@@ -99,12 +99,26 @@ describe('resolveTarget', () => {
       expect(resolveTarget({ ...base, localPath: '' })).toEqual({ kind: 'none' });
     });
 
-    it.each([['marker'], ['\\marker'], ['C:marker'], ['\\\\server\\share\\marker'], ['/run/marker'], ['%MISSING%\\marker'], [null]])(
+    it.each([['marker'], ['\\marker'], ['C:marker'], ['\\\\server\\share\\marker'], ['/run/marker'], [null]])(
       'localPath が %j なら無効にする',
       (localPath) => {
         const target = resolveTarget({ ...base, localPath });
 
         expect(target).toEqual({ kind: 'invalid', setting: 'presenceMarker.localPath', value: localPath });
+      },
+    );
+
+    it.each(['%MISSING%\\marker', 'C:\\%MISSING%\\marker', '%LOCALAPPDATA%\\%MISSING%\\%OTHER%'])(
+      'localPath が %j なら、無い環境変数の名前を添えて無効にする',
+      (localPath) => {
+        const target = resolveTarget({ ...base, localPath });
+
+        expect(target).toEqual({
+          kind: 'invalid',
+          setting: 'presenceMarker.localPath',
+          value: localPath,
+          missingEnv: 'MISSING',
+        });
       },
     );
   });

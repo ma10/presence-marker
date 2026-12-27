@@ -57,7 +57,13 @@ class PresenceMarker {
     });
     if (target.kind === 'none') return;
     if (target.kind === 'invalid') {
-      this.#report('warn', t('{0} is not an absolute path: {1}', target.setting, String(target.value)));
+      const { setting, value, missingEnv } = target;
+      this.#report(
+        'warn',
+        missingEnv === undefined
+          ? t('{0} is not an absolute path: {1}', setting, String(value))
+          : t('{0} contains an unknown environment variable, {1}: {2}', setting, missingEnv, value),
+      );
       return;
     }
 

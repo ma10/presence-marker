@@ -32,16 +32,22 @@ function shouldRefresh(idleMs, idleMinutes) {
   return idleMs < idleMinutes * 60_000 - EXPIRE_MS;
 }
 
-/** Windows の %NAME% を環境変数の値にする。無い変数はそのまま残す */
+/** Windows の %NAME% を環境変数の値にする。無い変数があれば、最初の名前を missingEnv に入れる */
 function expandEnv(text, env) {
-  return text.replace(/%([^%]+)%/g, (whole, name) => env[name] ?? whole);
+  let missingEnv;
+  const expanded = text.replace(/%([^%]+)%/g, (whole, name) => {
+    if (env[name] === undefined) missingEnv ??= name;
+    return env[name] ?? whole;
+  });
+  return { expanded, missingEnv };
 }
 
 /**
  * マーカーの置き場所を決める。接続先のあるウィンドウでは接続先、無いウィンドウでは手元の PC に置く。
  *
  * - `{ kind: 'none' }`: 置かない（接続先でフォルダーを開いていない、localPath が空）
- * - `{ kind: 'invalid', setting, value }`: 設定の値が絶対パスでない
+ * - `{ kind: 'invalid', setting, value, missingEnv }`: 設定の値が絶対パスでない。
+ *   無い環境変数を含むときは、missingEnv にその名前が入る
  * - `{ kind: 'remote', folderUri, path }`: folderUri の接続先の path に置く
  * - `{ kind: 'local', path }`: 手元の PC の path に置く
  */
@@ -56,9 +62,9 @@ function resolveTarget({ remoteName, folders, path, localPath, env }) {
   }
 
   if (localPath === '') return { kind: 'none' };
-  const expanded = typeof localPath === 'string' ? expandEnv(localPath, env) : '';
-  if (!/^[A-Za-z]:[\\/]/.test(expanded)) {
-    return { kind: 'invalid', setting: 'presenceMarker.localPath', value: localPath };
+  const { expanded, missingEnv } = expandEnv(String(localPath), env);
+  if (missingEnv !== undefined || !/^[A-Za-z]:[\\/]/.test(expanded)) {
+    return { kind: 'invalid', setting: 'presenceMarker.localPath', value: localPath, missingEnv };
   }
   return { kind: 'local', path: expanded };
 }
