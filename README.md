@@ -14,7 +14,7 @@ Claude Code itself decides whether to send a notification. It looks for the file
 ## Requirements
 
 - A Windows PC with VS Code 1.151 or later. On other systems the extension does nothing.
-- Claude Code 2.1.295 or later. On Windows it also needs Git Bash, which comes with [Git for Windows](https://git-scm.com/downloads/win).
+- Claude Code 2.1.295 or later, with the `claude` command available in your terminal. The Claude Code extension for VS Code does not add that command, so [install the CLI](https://code.claude.com/docs/en/setup) too if you only have the extension. On Windows, Claude Code also needs Git Bash, which comes with [Git for Windows](https://git-scm.com/downloads/win).
 - [Mobile push notifications](https://code.claude.com/docs/en/remote-control#mobile-push-notifications) already set up in Claude Code.
 
 ## Install
@@ -24,6 +24,8 @@ Claude Code itself decides whether to send a notification. It looks for the file
 Download the `.vsix` file from [Releases](https://github.com/ma10/presence-marker/releases). In a VS Code window that is not connected to a remote host, run **Extensions: Install from VSIX...** from the Command Palette and choose the file.
 
 ### 2. Plugin, on each machine where Claude Code runs
+
+Run this in a terminal:
 
 ```
 claude plugin install presence-marker --marketplace "ma10/presence-marker#main"

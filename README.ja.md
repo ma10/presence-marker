@@ -14,7 +14,7 @@
 ## 必要なもの
 
 - Windows の PC と、VS Code 1.151 以降。ほかの OS の PC では、拡張は何もしません。
-- Claude Code 2.1.295 以降。Windows で動かすなら、[Git for Windows](https://git-scm.com/downloads/win) に入っている Git Bash も要ります。
+- Claude Code 2.1.295 以降と、ターミナルで使える `claude` コマンド。VS Code の Claude Code 拡張だけではこのコマンドは入らないので、[CLI](https://code.claude.com/docs/en/setup) も入れます。Windows で動かすなら、[Git for Windows](https://git-scm.com/downloads/win) に入っている Git Bash も要ります。
 - Claude Code の[スマホ通知](https://code.claude.com/docs/en/remote-control#mobile-push-notifications)の設定が済んでいること。
 
 ## 導入
@@ -24,6 +24,8 @@
 [Releases](https://github.com/ma10/presence-marker/releases) から `.vsix` ファイルをダウンロードします。接続先の無い VS Code のウィンドウで、コマンドパレットの「拡張機能: VSIX からのインストール...」を実行し、そのファイルを選びます。
 
 ### 2. プラグインを、Claude Code が動くマシンのそれぞれに入れる
+
+ターミナルで実行します。
 
 ```
 claude plugin install presence-marker --marketplace "ma10/presence-marker#main"
