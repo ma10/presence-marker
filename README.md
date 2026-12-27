@@ -55,7 +55,7 @@ On Windows, replacing `<user>` with your user folder:
 }
 ```
 
-**If your user ID on the remote host is not 1000** (check with `id -u`), use that number in the path above. Then connect VS Code to the host, run **Preferences: Open Remote Settings (JSON)**, and give the extension the same path:
+**If your user ID on the remote host is not 1000** (check with `id -u`), use that number in the path above. Then connect VS Code to the host, run **Preferences: Open Remote Settings (JSON) (&lt;host&gt;)**, and give the extension the same path:
 
 ```json
 {
@@ -67,10 +67,22 @@ Do the same with any other path you can write to if the host has no `/run/user/<
 
 **If you share one `settings.json` between Windows and a remote host**, it can hold only one of the two paths. Leave the variable out of it and set it in VS Code instead, in the user settings for Windows and in the Remote settings for each host. This reaches Claude Code in the side bar and in editor tabs, but not in the terminal.
 
+In the Remote settings of a host:
+
 ```json
 {
   "claudeCode.environmentVariables": [
     { "name": "CLAUDE_CLIENT_PRESENCE_FILE", "value": "/run/user/1000/claude-client-present" }
+  ]
+}
+```
+
+In the user settings on Windows:
+
+```json
+{
+  "claudeCode.environmentVariables": [
+    { "name": "CLAUDE_CLIENT_PRESENCE_FILE", "value": "C:\\Users\\<user>\\AppData\\Local\\claude-client-present" }
   ]
 }
 ```

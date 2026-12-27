@@ -55,7 +55,7 @@ Windows（`<user>` は、自分のユーザーフォルダーの名前に置き�
 }
 ```
 
-**接続先のユーザー ID が 1000 でないとき**（`id -u` で確かめられます）は、上のパスの数字をその ID にします。さらに、VS Code でその接続先につなぎ、コマンドパレットの「基本設定: リモート設定 (JSON) を開く」で、拡張にも同じパスを設定します。
+**接続先のユーザー ID が 1000 でないとき**（`id -u` で確かめられます）は、上のパスの数字をその ID にします。さらに、VS Code でその接続先につなぎ、コマンドパレットの「基本設定: リモート設定 (JSON) (<接続先の名前>) を開く」で、拡張にも同じパスを設定します。
 
 ```json
 {
@@ -67,10 +67,22 @@ Windows（`<user>` は、自分のユーザーフォルダーの名前に置き�
 
 **1 つの `settings.json` を Windows と接続先で共有しているとき**は、どちらかのパスしか書けません。`settings.json` には書かず、VS Code の設定に書きます。Windows の分はユーザー設定に、接続先の分はそれぞれの Remote 設定に書きます。サイドバーとエディターのタブで動く Claude Code に効き、ターミナルで動く Claude Code には効きません。
 
+接続先の Remote 設定:
+
 ```json
 {
   "claudeCode.environmentVariables": [
     { "name": "CLAUDE_CLIENT_PRESENCE_FILE", "value": "/run/user/1000/claude-client-present" }
+  ]
+}
+```
+
+Windows のユーザー設定:
+
+```json
+{
+  "claudeCode.environmentVariables": [
+    { "name": "CLAUDE_CLIENT_PRESENCE_FILE", "value": "C:\\Users\\<user>\\AppData\\Local\\claude-client-present" }
   ]
 }
 ```
