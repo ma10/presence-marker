@@ -42,7 +42,7 @@ mise exec -- npm run package
 
 | ファイル | 対象と検証内容 |
 | --- | --- |
-| `tests/unit/presence.test.js` | `vscode-extension/presence.js`。応答の解釈（時刻の折り返しを含む）、`idleMinutes` の補正、更新するかどうかの境目、置き場所の決め方（接続先のあるウィンドウと無いウィンドウ、無効なパス） |
+| `tests/unit/presence.test.js` | `vscode-extension/presence.js`。Claude のチャットのタブが前面かどうか、応答の解釈（時刻の折り返しを含む）、`idleMinutes` の補正、更新するかどうかの境目、置き場所の決め方（接続先のあるウィンドウと無いウィンドウ、無効なパス） |
 | `tests/integration/idle-query.test.js` | `vscode-extension/idle-query.js`。問い合わせと応答の対応、分かれて届いた 1 行、起動の失敗、途中の終了、本物の PowerShell の応答と終了、準備（`Add-Type`）の失敗 |
 | `tests/integration/presence-expire.test.js` | `plugin/hooks/presence-expire.sh`。期限切れと未来の日時のマーカーを消すこと、期限内のマーカーを残すこと、空白・日本語・記号を含むパス、シンボリックリンク、ディレクトリー、環境変数やマーカーが無い場合。どの場合も、出力なしの終了コード 0 で終わること |
 
@@ -70,9 +70,15 @@ Code.exe --user-data-dir <一時フォルダー> --extensionDevelopmentPath=<vsc
 
 出力チャンネル「Presence Marker」と、マーカーの更新日時で、次を見る。
 
-- 操作している間は 20 秒ごとにマーカーが更新され、操作をやめると止まる（`idleMinutes` を大きくすれば、操作しなくても在席の動きを見られる）
+- Claude のチャットのタブを前面にして操作している間は、20 秒ごとにマーカーが更新され、操作をやめると止まる（`idleMinutes` を大きくすれば、操作しなくても在席の動きを見られる）
+- 同じウィンドウの別のタブ、VS Code の別のウィンドウ、ほかのアプリのどれに移っても更新が止まり、Claude のチャットのタブに戻ると 20 秒以内に再開する
+- 分割した画面で、Claude のチャットを隣に表示したまま、別のグループのタブに移ると更新が止まる
+- Claude のチャットのタブを前面にしたまま、パネル（出力・ターミナル）やサイドバー（エクスプローラー・Claude Code）を操作しても、更新が続く
+- Claude のチャットのタブを別のウィンドウに切り離しても、そのウィンドウが前面なら更新が続く
+- 許可モードを `manual` にして編集を頼むと、差分のタブが前面の間は更新が止まり、Claude のチャットのタブが前面に戻ると再開する
+- Claude のチャットのタブを一度も前面にしない間は、`powershell.exe` が起動しない
 - 接続先のあるウィンドウでは、Remote 設定の `presenceMarker.path` が使われ、ユーザー設定とフォルダーの設定の値は使われない
 - 接続先の無いウィンドウでは、`presenceMarker.localPath` に置かれる
-- 置き場所が無効なとき、PowerShell を強制終了したとき、記録が 1 回だけ残る
+- 置き場所が無効なとき、PowerShell を強制終了したとき（Claude のチャットのタブを一度前面にしてから行う）、記録が 1 回だけ残る
 - VS Code の表示言語が日本語なら、記録も日本語になる
-- ウィンドウを閉じると、`powershell.exe` が残らない
+- Claude のチャットのタブを一度前面にしてからウィンドウを閉じると、`powershell.exe` が残らない

@@ -2,11 +2,11 @@
 
 [English](README.md)
 
-手元の Windows PC を操作している間、マーカーファイルを置きます。Claude Code は、マーカーがあれば席にいると判断し、質問と許可待ちのプッシュ通知を省きます。Claude Code は、接続先（WSL または SSH）で動いていても、手元の PC で動いていても構いません。
+手元の Windows PC で、VS Code の Claude Code のチャットのタブを操作している間、マーカーファイルを置きます。Claude Code は、マーカーがある間、質問と許可待ちのプッシュ通知を省きます。別のタブやウィンドウ、ほかのアプリに移ったときや、席を外したときは、今までどおり通知が来るので、Claude を待たせていることを忘れずに済みます。Claude Code は、接続先（WSL または SSH）で動いていても、手元の PC で動いていても構いません。
 
 次の 2 つで構成します。
 
-- VS Code 拡張: 手元の PC で動きます。キーボードとマウスの無操作時間を調べ、操作している間はマーカーを更新し続けます。WSL か SSH に接続したウィンドウでは接続先に、それ以外のウィンドウでは手元の PC に置きます。
+- VS Code 拡張: 手元の PC で動きます。Claude Code のチャットのタブが前面にあり、キーボードかマウスを操作している間、マーカーを更新し続けます。WSL か SSH に接続したウィンドウでは接続先に、それ以外のウィンドウでは手元の PC に置きます。
 - Claude Code のプラグイン: 更新が止まったマーカーを消します。接続が切れても、通知は止まったままになりません。
 
 通知を送るかどうかを決めるのは Claude Code です。環境変数 `CLAUDE_CLIENT_PRESENCE_FILE` で指定したファイルがあるかどうかを見ます。
@@ -14,7 +14,7 @@
 ## 必要なもの
 
 - Windows の PC と、VS Code 1.151 以降。ほかの OS の PC では、拡張は何もしません。
-- Claude Code 2.1.295 以降と、ターミナルで使える `claude` コマンド。VS Code の Claude Code 拡張だけではこのコマンドは入らないので、[CLI](https://code.claude.com/docs/en/setup) も入れます。Windows で動かすなら、[Git for Windows](https://git-scm.com/downloads/win) に入っている Git Bash も要ります。
+- Claude Code 2.1.295 以降。[VS Code の Claude Code 拡張](https://code.claude.com/docs/en/vs-code)と、ターミナルで使える `claude` コマンドの両方が要ります。拡張だけではこのコマンドは入らないので、[CLI](https://code.claude.com/docs/en/setup) も入れます。Windows で動かすなら、[Git for Windows](https://git-scm.com/downloads/win) に入っている Git Bash も要ります。
 - Claude Code の[プッシュ通知](https://code.claude.com/docs/en/remote-control#mobile-push-notifications)の設定が済んでいること。
 
 ## 導入
@@ -91,17 +91,20 @@ Windows のユーザー設定:
 
 次の 3 つを、すべて確かめます。
 
-- **拡張**: VS Code でフォルダーを開き、PC の操作を続けます。マーカーのファイルができ、更新日時が 20 秒ごとに変われば、動いています。変わらなければ、出力パネルの「Presence Marker」に理由が出ます。
+- **拡張**: VS Code でフォルダーを開き、コマンドパレットの「Claude Code: Open in New Tab」を実行して、開いたタブに何か入力します。次に、出力パネルで「Presence Marker」を選びます。20 秒以内に、最後の行が「マーカーを更新しています」になれば、動いています。ならなければ、理由が出ています。
 - **プラグイン**: Claude Code が動くマシンで `claude plugin list` を実行します。`presence-marker@presence-marker` が `enabled` と出れば、入っています。プラグインが無いと、古いマーカーを消すものが無く、席を外しても通知が来なくなります。
 - **マーカーの場所**: Claude Code に `echo "$CLAUDE_CLIENT_PRESENCE_FILE"` を実行させます。手順 3 のパスが出れば、設定できています。
 
-通知は、最後のキーボードかマウスの操作から約 5 分たった後に出る質問と許可待ちから、また来ます。この時間は、ユーザー設定の `presenceMarker.idleMinutes` で変えられます。
+通知は、Claude Code のタブを離れて約 1 分、または最後のキーボードかマウスの操作から約 5 分たった後に出る質問と許可待ちから、また来ます。5 分のほうは、ユーザー設定の `presenceMarker.idleMinutes` で変えられます。
 
 ## 制限
 
 - 省かれるのは、質問と許可待ちの通知だけです。
+- 対象は、エディターのタブで開いたチャットだけです。サイドバーやターミナルだけで Claude Code を使っているときは、通知が来ます。チャットのタブが前面なら、同じウィンドウのサイドバーやターミナルを操作していても、チャットを操作しているとみなします。
+- 編集の許可を求める差分のタブが前面の間は、チャットを離れたとみなします。差分を 1 分以上見ていると、席にいても、質問や許可待ちの通知が来ることがあります。
+- 1 つのチャットを操作している間は、同じマシンのすべてのチャットの通知が省かれます。マーカーを共有しているためです。
 - `claude remote-control` で始めたセッション（server mode）では、マーカーがあっても通知が来ます。
-- 質問か許可待ちが出た時点でマーカーが残っていると、その通知は、その後席を外したままでも来ないことがあります。席を立って約 5 分以内に出たものや、表示中に接続が切れたものが当たります。
+- 質問か許可待ちが出た時点でマーカーが残っていると、その通知は、その後席を外したままでも来ないことがあります。Claude Code のタブを離れて約 1 分以内か、PC の操作をやめて約 5 分以内に出たものと、表示中に接続が切れたものが当たります。
 - Git Bash の無い Windows で動く Claude Code には、対応していません。古いマーカーを消せず、席を外しても通知が来なくなることがあります。
 - Dev Container、Codespaces、macOS で動く Claude Code では、確かめていません。
 

@@ -3,6 +3,7 @@
   "Could not update the marker file: {0}": "マーカーを更新できませんでした: {0}",
   "{0} is not an absolute path: {1}": "{0} が絶対パスではありません: {1}",
   "{0} contains an unknown environment variable, {1}: {2}": "{0} の環境変数 {1} がありません: {2}",
+  "No Claude tab in front. Stopped updating the marker file.": "Claude のタブが前面に無いので、マーカーの更新を止めました。",
   "No recent input. Stopped updating the marker file.": "操作が無いので、マーカーの更新を止めました。",
   "Updating the marker file: {0}": "マーカーを更新しています: {0}",
   "PowerShell stopped. Reload the window to start it again: {0}": "PowerShell が終了しました。ウィンドウを再読み込みすると、もう一度起動します: {0}",
