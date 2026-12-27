@@ -19,6 +19,12 @@
   ],
   "main": "./extension.js",
   "l10n": "./l10n",
+  "files": [
+    "LICENSE",
+    "*.js",
+    "l10n",
+    "package.nls*.json"
+  ],
   "extensionKind": [
     "ui"
   ],
