@@ -90,7 +90,8 @@ You get notifications again for questions and permission prompts that appear mor
 - Only notifications for questions and permission prompts are skipped.
 - Sessions started with `claude remote-control` (server mode) send notifications even while the marker file exists.
 - If the marker file is still there when a question or permission prompt appears, you may never get a notification for that one, however long you stay away. This applies to anything that appears within about 5 minutes after you leave, and to anything already on screen when the connection drops.
-- Not tested: Dev Containers, Codespaces, Claude Code on macOS, and Windows without Git Bash.
+- Claude Code on Windows without Git Bash is not supported. The plugin cannot remove an old marker file there, so notifications may stop coming even when you are away.
+- Not tested: Dev Containers, Codespaces, and Claude Code on macOS.
 
 [SPEC.md](SPEC.md) (in Japanese) describes the behavior in detail.
 

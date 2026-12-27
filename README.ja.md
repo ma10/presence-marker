@@ -90,7 +90,8 @@ Windows（`<user>` は、自分のユーザーフォルダーの名前に置き�
 - 省かれるのは、質問と許可待ちの通知だけです。
 - `claude remote-control` で始めたセッション（server mode）では、マーカーがあっても通知が来ます。
 - 質問か許可待ちが出た時点でマーカーが残っていると、その通知は、その後席を外したままでも来ないことがあります。席を立って約 5 分以内に出たものや、表示中に接続が切れたものが当たります。
-- Dev Container、Codespaces、macOS で動く Claude Code、Git Bash の無い Windows では、確かめていません。
+- Git Bash の無い Windows で動く Claude Code には、対応していません。古いマーカーを消せず、席を外しても通知が来なくなることがあります。
+- Dev Container、Codespaces、macOS で動く Claude Code では、確かめていません。
 
 細かい動作は [SPEC.md](SPEC.md) にあります。
 
