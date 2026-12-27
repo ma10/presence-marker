@@ -77,13 +77,13 @@ Do the same with any other path you can write to if the host has no `/run/user/<
 
 Open a folder in VS Code and keep using your PC. The marker file should appear, and its modification time should change every 20 seconds. If it does not, open the Output panel and choose **Presence Marker** to see why.
 
-Notifications come back about 5 minutes after your last keyboard or mouse input. To change that, set `presenceMarker.idleMinutes` in your user settings.
+You get notifications again for questions and permission prompts that appear more than about 5 minutes after your last keyboard or mouse input. To change that time, set `presenceMarker.idleMinutes` in your user settings.
 
 ## Limitations
 
 - Only notifications for questions and permission prompts are skipped.
 - Sessions started with `claude remote-control` (server mode) send notifications even while the marker file exists.
-- If the connection drops or the PC goes to sleep while a question is already on screen, its notification may still be skipped.
+- If the marker file is still there when a question or permission prompt appears, you may never get a notification for that one, however long you stay away. This applies to anything that appears within about 5 minutes after you leave, and to anything already on screen when the connection drops.
 - Not tested: Dev Containers, Codespaces, Claude Code on macOS, and Windows without Git Bash.
 
 [SPEC.md](SPEC.md) (in Japanese) describes the behavior in detail.
