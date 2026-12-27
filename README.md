@@ -11,7 +11,91 @@ It has two parts:
 
 Claude Code itself decides whether to send a notification. It looks for the file named by the `CLAUDE_CLIENT_PRESENCE_FILE` environment variable.
 
-**Status:** in development. There is nothing to install yet.
+## Requirements
+
+- A Windows PC with VS Code 1.151 or later. On other systems the extension does nothing.
+- Claude Code 2.1.295 or later. On Windows it also needs Git Bash, which comes with [Git for Windows](https://git-scm.com/downloads/win).
+- [Mobile push notifications](https://code.claude.com/docs/en/remote-control#mobile-push-notifications) already set up in Claude Code.
+
+## Install
+
+### 1. Extension, on your PC
+
+Download the `.vsix` file from [Releases](https://github.com/ma10/presence-marker/releases). In a VS Code window that is not connected to a remote host, run **Extensions: Install from VSIX...** from the Command Palette and choose the file.
+
+### 2. Plugin, on each machine where Claude Code runs
+
+```
+claude plugin install presence-marker --marketplace "ma10/presence-marker#main"
+```
+
+### 3. Marker file path, on each machine where Claude Code runs
+
+Add `CLAUDE_CLIENT_PRESENCE_FILE` to `env` in `~/.claude/settings.json`, then restart your Claude Code sessions.
+
+On WSL or an SSH host:
+
+```json
+{
+  "env": {
+    "CLAUDE_CLIENT_PRESENCE_FILE": "/run/user/1000/claude-client-present"
+  }
+}
+```
+
+On Windows, replacing `<user>` with your user folder:
+
+```json
+{
+  "env": {
+    "CLAUDE_CLIENT_PRESENCE_FILE": "C:\\Users\\<user>\\AppData\\Local\\claude-client-present"
+  }
+}
+```
+
+**If your user ID on the remote host is not 1000** (check with `id -u`), use that number in the path above. Then connect VS Code to the host, run **Preferences: Open Remote Settings (JSON)**, and give the extension the same path:
+
+```json
+{
+  "presenceMarker.path": "/run/user/1001/claude-client-present"
+}
+```
+
+Do the same with any other path you can write to if the host has no `/run/user/<user ID>` directory.
+
+**If you share one `settings.json` between Windows and a remote host**, it can hold only one of the two paths. Leave the variable out of it and set it in VS Code instead, in the user settings for Windows and in the Remote settings for each host. This reaches Claude Code in the side bar and in editor tabs, but not in the terminal.
+
+```json
+{
+  "claudeCode.environmentVariables": [
+    { "name": "CLAUDE_CLIENT_PRESENCE_FILE", "value": "/run/user/1000/claude-client-present" }
+  ]
+}
+```
+
+### 4. Check that it works
+
+Open a folder in VS Code and keep using your PC. The marker file should appear, and its modification time should change every 20 seconds. If it does not, open the Output panel and choose **Presence Marker** to see why.
+
+Notifications come back about 5 minutes after your last keyboard or mouse input. To change that, set `presenceMarker.idleMinutes` in your user settings.
+
+## Limitations
+
+- Only notifications for questions and permission prompts are skipped.
+- Sessions started with `claude remote-control` (server mode) send notifications even while the marker file exists.
+- If the connection drops or the PC goes to sleep while a question is already on screen, its notification may still be skipped.
+- Not tested: Dev Containers, Codespaces, Claude Code on macOS, and Windows without Git Bash.
+
+[SPEC.md](SPEC.md) (in Japanese) describes the behavior in detail.
+
+## Update
+
+Install the new `.vsix` file the same way as the first one. For the plugin, run both commands, then restart your Claude Code sessions:
+
+```
+claude plugin marketplace update presence-marker
+claude plugin update presence-marker@presence-marker
+```
 
 ## License
 

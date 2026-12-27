@@ -11,7 +11,91 @@
 
 通知を送るかどうかを決めるのは Claude Code です。環境変数 `CLAUDE_CLIENT_PRESENCE_FILE` で指定したファイルがあるかどうかを見ます。
 
-**状態:** 開発中です。まだ導入できるものはありません。
+## 必要なもの
+
+- Windows の PC と、VS Code 1.151 以降。ほかの OS の PC では、拡張は何もしません。
+- Claude Code 2.1.295 以降。Windows で動かすなら、[Git for Windows](https://git-scm.com/downloads/win) に入っている Git Bash も要ります。
+- Claude Code の[スマホ通知](https://code.claude.com/docs/en/remote-control#mobile-push-notifications)の設定が済んでいること。
+
+## 導入
+
+### 1. 拡張を、手元の PC に入れる
+
+[Releases](https://github.com/ma10/presence-marker/releases) から `.vsix` ファイルをダウンロードします。接続先の無い VS Code のウィンドウで、コマンドパレットの「拡張機能: VSIX からのインストール...」を実行し、そのファイルを選びます。
+
+### 2. プラグインを、Claude Code が動くマシンのそれぞれに入れる
+
+```
+claude plugin install presence-marker --marketplace "ma10/presence-marker#main"
+```
+
+### 3. マーカーの場所を、Claude Code が動くマシンのそれぞれで設定する
+
+`~/.claude/settings.json` の `env` に `CLAUDE_CLIENT_PRESENCE_FILE` を足し、Claude Code のセッションを開き直します。
+
+WSL か SSH の接続先:
+
+```json
+{
+  "env": {
+    "CLAUDE_CLIENT_PRESENCE_FILE": "/run/user/1000/claude-client-present"
+  }
+}
+```
+
+Windows（`<user>` は、自分のユーザーフォルダーの名前に置き換えます）:
+
+```json
+{
+  "env": {
+    "CLAUDE_CLIENT_PRESENCE_FILE": "C:\\Users\\<user>\\AppData\\Local\\claude-client-present"
+  }
+}
+```
+
+**接続先のユーザー ID が 1000 でないとき**（`id -u` で確かめられます）は、上のパスの数字をその ID にします。さらに、VS Code でその接続先につなぎ、コマンドパレットの「基本設定: リモート設定 (JSON) を開く」で、拡張にも同じパスを設定します。
+
+```json
+{
+  "presenceMarker.path": "/run/user/1001/claude-client-present"
+}
+```
+
+接続先に `/run/user/<ユーザー ID>` が無いときも、書き込める別のパスを同じように設定します。
+
+**1 つの `settings.json` を Windows と接続先で共有しているとき**は、どちらかのパスしか書けません。`settings.json` には書かず、VS Code の設定に書きます。Windows の分はユーザー設定に、接続先の分はそれぞれの Remote 設定に書きます。サイドバーとエディターのタブで動く Claude Code に効き、ターミナルで動く Claude Code には効きません。
+
+```json
+{
+  "claudeCode.environmentVariables": [
+    { "name": "CLAUDE_CLIENT_PRESENCE_FILE", "value": "/run/user/1000/claude-client-present" }
+  ]
+}
+```
+
+### 4. 動いているかを確かめる
+
+VS Code でフォルダーを開き、PC の操作を続けます。マーカーのファイルができ、更新日時が 20 秒ごとに変われば、動いています。変わらなければ、出力パネルの「Presence Marker」に理由が出ます。
+
+通知は、最後のキーボードかマウスの操作から約 5 分たつと、また来るようになります。この時間は、ユーザー設定の `presenceMarker.idleMinutes` で変えられます。
+
+## 制限
+
+- 省かれるのは、質問と許可待ちの通知だけです。
+- `claude remote-control` で始めたセッション（server mode）では、マーカーがあっても通知が来ます。
+- 質問が表示された後に、接続が切れるか PC がスリープすると、その質問の通知は省かれることがあります。
+- Dev Container、Codespaces、macOS で動く Claude Code、Git Bash の無い Windows では、確かめていません。
+
+細かい動作は [SPEC.md](SPEC.md) にあります。
+
+## 更新
+
+拡張は、新しい `.vsix` ファイルを、最初と同じ方法で入れます。プラグインは、次の 2 つを両方実行し、Claude Code のセッションを開き直します。
+
+```
+claude plugin marketplace update presence-marker
+claude plugin update presence-marker@presence-marker
+```
 
 ## ライセンス
 
