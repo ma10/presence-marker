@@ -1,0 +1,14 @@
+{
+  "name": "presence-marker",
+  "owner": {
+    "name": "Masafumi NAKANE"
+  },
+  "description": "Claude Code plugin for presence-marker, which skips push notifications for questions and permission prompts while you are at your PC",
+  "plugins": [
+    {
+      "name": "presence-marker",
+      "source": "./plugin",
+      "description": "Removes a stale presence marker file before each tool call, so Claude Code resumes push notifications when you are away"
+    }
+  ]
+}

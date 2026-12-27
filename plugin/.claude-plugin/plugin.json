@@ -1,0 +1,10 @@
+{
+  "name": "presence-marker",
+  "version": "0.1.0",
+  "description": "Removes a stale presence marker file before each tool call, so Claude Code resumes push notifications when you are away",
+  "author": {
+    "name": "Masafumi NAKANE"
+  },
+  "homepage": "https://github.com/ma10/presence-marker",
+  "license": "MIT"
+}

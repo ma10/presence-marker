@@ -1,0 +1,6 @@
+{
+  "description": "Keeps a marker file while you are using your Windows PC, so Claude Code can skip push notifications for questions and permission prompts",
+  "idleMinutes": "Minutes without keyboard or mouse input after which you count as away.",
+  "path": "Absolute path of the marker file on the remote host, for windows connected to WSL or SSH. Set it in the Remote settings of that host, to the same value as the `CLAUDE_CLIENT_PRESENCE_FILE` environment variable there.",
+  "localPath": "Absolute path of the marker file on this PC, for windows without a remote connection. `%NAME%` is replaced with the environment variable. Point the `CLAUDE_CLIENT_PRESENCE_FILE` environment variable to the same file. Leave empty to do nothing in these windows."
+}
