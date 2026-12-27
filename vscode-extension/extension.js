@@ -6,10 +6,10 @@ const { parseIdleMs, normalizeIdleMinutes, shouldRefresh, resolveTarget } = requ
 
 const { t } = vscode.l10n;
 
-/** フックが目印を消す期限（60 秒）に、1 回失敗しても間に合う間隔 */
+/** フックがマーカーを消す期限（60 秒）に、1 回失敗しても間に合う間隔 */
 const INTERVAL_MS = 20_000;
 
-/** 操作している間、目印を更新し続ける。目印は消さない（消すのは Claude Code のプラグインのフック） */
+/** 操作している間、マーカーを更新し続ける。マーカーは消さない（消すのは Claude Code のプラグインのフック） */
 class PresenceMarker {
   #output;
   #timer;

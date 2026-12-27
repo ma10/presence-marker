@@ -43,12 +43,12 @@ function createMarker(name, ageSeconds) {
 const silentSuccess = { status: 0, stdout: '', stderr: '' };
 
 describe('presence-expire.sh', () => {
-  describe('消す目印', () => {
+  describe('消すマーカー', () => {
     it.each([
       ['期限の 60 秒を過ぎた', 65],
       ['5 分前の', 300],
       ['時計が戻って未来の日時になった', -300],
-    ])('%s目印を消す', (_label, age) => {
+    ])('%sマーカーを消す', (_label, age) => {
       const marker = createMarker('marker', age);
 
       const result = runHook(marker);
@@ -57,7 +57,7 @@ describe('presence-expire.sh', () => {
       expect(fs.existsSync(marker)).toBe(false);
     });
 
-    it.each(['在席 の 目印', "it's $HOME [a]*"])('パスが「%s」でも消す', (name) => {
+    it.each(['在席 の マーカー', "it's $HOME [a]*"])('パスが「%s」でも消す', (name) => {
       const marker = createMarker(name, 300);
       const neighbor = createMarker('neighbor', 300);
 
@@ -80,11 +80,11 @@ describe('presence-expire.sh', () => {
     });
   });
 
-  describe('残す目印', () => {
+  describe('残すマーカー', () => {
     it.each([
       ['書いたばかりの', 0],
       ['期限より前の', 50],
-    ])('%s目印を残す', (_label, age) => {
+    ])('%sマーカーを残す', (_label, age) => {
       const marker = createMarker('marker', age);
 
       const result = runHook(marker);
@@ -104,13 +104,13 @@ describe('presence-expire.sh', () => {
       expect(result).toEqual(silentSuccess);
     });
 
-    it('目印が無いときは、出力なしで成功する', () => {
+    it('マーカーが無いときは、出力なしで成功する', () => {
       const result = runHook(path.join(dir, 'missing'));
 
       expect(result).toEqual(silentSuccess);
     });
 
-    it('目印がディレクトリーのときは消さない', () => {
+    it('マーカーがディレクトリーのときは消さない', () => {
       const marker = path.join(dir, 'marker');
       fs.mkdirSync(marker);
       setAge(marker, 300);

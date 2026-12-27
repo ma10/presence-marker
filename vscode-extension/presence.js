@@ -5,7 +5,7 @@
 const DEFAULT_IDLE_MINUTES = 5;
 const MIN_IDLE_MINUTES = 2;
 
-/** プラグインのフックが目印を消すまでの時間（plugin/hooks/presence-expire.sh の max_age） */
+/** プラグインのフックがマーカーを消すまでの時間（plugin/hooks/presence-expire.sh の max_age） */
 const EXPIRE_MS = 60_000;
 
 /** PowerShell の応答は、約 25 日ごとに折り返す 31 ビットの時刻の差 */
@@ -25,7 +25,7 @@ function normalizeIdleMinutes(value) {
 }
 
 /**
- * 目印を更新するか。更新をやめてもフックの期限までは在席とみなされるので、
+ * マーカーを更新するか。更新をやめてもフックの期限までは在席とみなされるので、
  * その分だけ早くやめて、最後の操作から idleMinutes 以内に不在になるようにする
  */
 function shouldRefresh(idleMs, idleMinutes) {
@@ -38,7 +38,7 @@ function expandEnv(text, env) {
 }
 
 /**
- * 目印の置き場所を決める。接続先のあるウィンドウでは接続先、無いウィンドウでは手元の PC に置く。
+ * マーカーの置き場所を決める。接続先のあるウィンドウでは接続先、無いウィンドウでは手元の PC に置く。
  *
  * - `{ kind: 'none' }`: 置かない（接続先でフォルダーを開いていない、localPath が空）
  * - `{ kind: 'invalid', setting, value }`: 設定の値が絶対パスでない

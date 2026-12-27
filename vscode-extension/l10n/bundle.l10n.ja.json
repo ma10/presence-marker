@@ -1,9 +1,9 @@
 {
   "The previous check has not finished yet. Skipping this one.": "前回の確認がまだ終わっていないので、今回は飛ばします。",
-  "Could not update the marker file: {0}": "目印を更新できませんでした: {0}",
+  "Could not update the marker file: {0}": "マーカーを更新できませんでした: {0}",
   "{0} is not an absolute path: {1}": "{0} が絶対パスではありません: {1}",
-  "No recent input. Stopped updating the marker file.": "操作が無いので、目印の更新を止めました。",
-  "Updating the marker file: {0}": "目印を更新しています: {0}",
+  "No recent input. Stopped updating the marker file.": "操作が無いので、マーカーの更新を止めました。",
+  "Updating the marker file: {0}": "マーカーを更新しています: {0}",
   "PowerShell stopped. Reload the window to start it again: {0}": "PowerShell が終了しました。ウィンドウを再読み込みすると、もう一度起動します: {0}",
   "Unexpected response from PowerShell: {0}": "PowerShell から想定外の応答がありました: {0}"
 }

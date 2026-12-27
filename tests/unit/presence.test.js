@@ -91,7 +91,7 @@ describe('resolveTarget', () => {
       expect(resolveTarget(base)).toEqual({ kind: 'local', path: 'C:\\Users\\example\\AppData\\Local\\marker' });
     });
 
-    it.each(['D:\\在席 の 目印', 'd:/marker'])('localPath が %j ならそのまま使う', (localPath) => {
+    it.each(['D:\\在席 の マーカー', 'd:/marker'])('localPath が %j ならそのまま使う', (localPath) => {
       expect(resolveTarget({ ...base, localPath })).toEqual({ kind: 'local', path: localPath });
     });
 
