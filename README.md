@@ -2,11 +2,11 @@
 
 [日本語](README.ja.md)
 
-Keeps a marker file while you are using your Windows PC, so that Claude Code can tell you are at your desk and skip push notifications for questions and permission prompts. It works with Claude Code running on a remote host (WSL or SSH) or on the PC itself.
+Keeps a marker file while you are using a Claude Code chat tab in VS Code on your Windows PC, so that Claude Code can skip push notifications for questions and permission prompts. When you move to another tab, window, or app, or leave your desk, notifications come as usual, so you do not forget that Claude is waiting for you. It works with Claude Code running on a remote host (WSL or SSH) or on the PC itself.
 
 It has two parts:
 
-- A VS Code extension that runs on your PC, checks how long the keyboard and mouse have been idle, and refreshes the marker file while you are active. In a window connected to WSL or SSH the file goes on the remote host; in any other window it goes on your PC.
+- A VS Code extension that runs on your PC. It refreshes the marker file while a Claude Code chat tab is in front and you are using the keyboard or mouse. In a window connected to WSL or SSH the file goes on the remote host; in any other window it goes on your PC.
 - A Claude Code plugin that removes the marker file once it is no longer being refreshed, so notifications come back even if the connection drops.
 
 Claude Code itself decides whether to send a notification. It looks for the file named by the `CLAUDE_CLIENT_PRESENCE_FILE` environment variable.
@@ -91,17 +91,19 @@ In the user settings on Windows:
 
 Check all three parts:
 
-- **Extension**: open a folder in VS Code and keep using your PC. The marker file should appear, and its modification time should change every 20 seconds. If it does not, open the Output panel and choose **Presence Marker** to see why.
+- **Extension**: open a folder in VS Code, run **Claude Code: Open in New Tab** from the Command Palette, and type something in that tab. Then open the Output panel and choose **Presence Marker**. Within 20 seconds, the last line should say `Updating the marker file`. If it does not, it tells you why.
 - **Plugin**: run `claude plugin list` on the machine where Claude Code runs. It should show `presence-marker@presence-marker` as `enabled`. Without the plugin, nothing removes an old marker file, and notifications stop coming even when you are away.
 - **Marker file path**: ask Claude Code to run `echo "$CLAUDE_CLIENT_PRESENCE_FILE"`. It should print the path from step 3.
 
-You get notifications again for questions and permission prompts that appear more than about 5 minutes after your last keyboard or mouse input. To change that time, set `presenceMarker.idleMinutes` in your user settings.
+You get notifications again for questions and permission prompts that appear more than about a minute after you leave the Claude Code tab, or more than about 5 minutes after your last keyboard or mouse input. To change the 5 minutes, set `presenceMarker.idleMinutes` in your user settings.
 
 ## Limitations
 
 - Only notifications for questions and permission prompts are skipped.
+- Only chats in editor tabs count. While you use Claude Code in the side bar or in a terminal, notifications come as usual.
+- While you use one chat, notifications are skipped for all chats on the same machine, because they share one marker file.
 - Sessions started with `claude remote-control` (server mode) send notifications even while the marker file exists.
-- If the marker file is still there when a question or permission prompt appears, you may never get a notification for that one, however long you stay away. This applies to anything that appears within about 5 minutes after you leave, and to anything already on screen when the connection drops.
+- If the marker file is still there when a question or permission prompt appears, you may never get a notification for that one, however long you stay away. This applies to anything that appears within about a minute after you leave the Claude Code tab or within about 5 minutes after you stop using your PC, and to anything already on screen when the connection drops.
 - Claude Code on Windows without Git Bash is not supported. The plugin cannot remove an old marker file there, so notifications may stop coming even when you are away.
 - Not tested: Dev Containers, Codespaces, and Claude Code on macOS.
 
