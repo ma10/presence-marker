@@ -106,6 +106,6 @@ PreToolUseのフックを1つ登録する。`matcher`を書かず、すべての
 | Linux（WSLを含む） | 対応 |
 | Windows（Git Bashあり） | 対応。Windowsの形式のパスも扱う |
 | Windows（Git Bashなし） | 非対応。古いマーカーを消せない。ツールの呼び出しは止まらない見込み（未確認） |
-| macOS | 未確認（BSDの`stat`の書式は用意してある） |
+| macOS | スクリプトの動作は、BSDの`stat`を使う処理を含めてCIで確認している。Claude Codeからの起動は未確認 |
 
 SSH接続されたWindows、Dev Container、Codespacesでは、動作確認していない。`presenceMarker.path`は`/`で始まるパスしか受け付けず、`C:\...`の形のパスは無効になる。

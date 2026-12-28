@@ -18,7 +18,7 @@ mise exec -- npm run package
 
 `npm run package`は`presence-marker-<版>.vsix`をルートに作る。入るファイルの一覧が表示されるので、テストなどの余分なものが無いことを確認する。
 
-`main`・`develop`へのpushとPRのたびに、CI（`.github/workflows/ci.yml`）が動く。Linuxでは`claude plugin validate`以外のすべてを、WindowsではGit Bashから`npx vitest run`を実行する。`claude plugin validate`はClaude Codeのインストールが必要なので、手元で実行する。
+`main`・`develop`へのpushとPRのたびに、CI（`.github/workflows/ci.yml`）が動く。Linuxでは`claude plugin validate`以外のすべてを、macOSとWindowsでは`npx vitest run`を実行する（WindowsではGit Bashから）。`claude plugin validate`はClaude Codeのインストールが必要なので、手元で実行する。
 
 ### 1.2 テストの種類
 
@@ -31,7 +31,7 @@ mise exec -- npm run package
 
 | テスト | 走る条件 | CIで走る環境 |
 | --- | --- | --- |
-| 「消せなくても、出力なしで成功する」 | Windows以外で、root以外で動かしたとき。rootは権限によらず消せて、Windowsは`chmod`で削除を止められないので、失敗を再現できない | Linux |
+| 「消せなくても、出力なしで成功する」 | Windows以外で、root以外で動かしたとき。rootは権限によらず消せて、Windowsは`chmod`で削除を止められないので、失敗を再現できない | Linux、macOS |
 | 「本物の PowerShell が無操作のミリ秒を返し、dispose で終わる」、「本物の PowerShell が準備に失敗すると、問い合わせが失敗する」 | `powershell.exe`を動かせるとき（WindowsかWSL） | Windows |
 
 ### 1.4 ルール
@@ -59,7 +59,7 @@ mise exec -- npm run package
 | WindowsのClaude Codeからのフックの起動 | CIがGit Bashで確認するのは、フックのスクリプトだけ。Claude Codeからの起動は、Windowsの実機で手動で確認する。WindowsのClaude Codeを`--plugin-dir`で起動し、`CLAUDE_CLIENT_PRESENCE_FILE`にWindowsの形式のパスを渡して、ツールの呼び出しで古いマーカーが消え、新しいマーカーが残ることを確認する |
 | Git BashがインストールされていないWindows | 確認できる環境が無い。フックが失敗しても、ツールの呼び出しが止まらないこと（`onFailure`）は、公式の文書だけが根拠 |
 | 期限の境目（ちょうど60秒） | 実行の遅れで結果が変わるので、50秒と65秒で確認する |
-| macOS | 確認できる環境が無い |
+| macOSのClaude Codeからのフックの起動 | 確認できる環境が無い。CIがmacOSで確認するのは、フックのスクリプト（BSDの`stat`を使う処理を含む）だけ |
 | SSH接続されたWindows | 確認していない。READMEの手順は、SSHの接続先がLinuxの場合だけを対象にしている |
 | Dev Container、Codespaces | 確認できる環境が無い |
 
