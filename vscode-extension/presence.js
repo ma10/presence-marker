@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Masafumi NAKANE
+// SPDX-License-Identifier: MIT
+
 'use strict';
 
 // vscode に依存しない判定。Vitest から直接確かめるために分ける

@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Masafumi NAKANE
+// SPDX-License-Identifier: MIT
+
 'use strict';
 
 const { spawn } = require('node:child_process');
