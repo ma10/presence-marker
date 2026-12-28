@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
+# Copyright (c) 2026 Masafumi NAKANE
+# SPDX-License-Identifier: MIT
+
 # 更新が止まったマーカーを消す PreToolUse フック。
-# マーカーが残ると Claude Code が通知を省き続けるので、通知より先に動くツールの呼び出しの前に消す。
+# マーカーが残ると Claude Code が通知を送信しないままになるので、通知より先に動くツールの呼び出しの前に消す。
 # ツールの実行を止めず、出力も解釈されないよう、何が起きても何も出力せず、終了コード 0 で終わる。
 # （LC_ALL のロケールが無いときの警告は、このスクリプトでなく、bash が起動時に stderr に出す）
 
