@@ -29,7 +29,7 @@ mise exec -- npm run package
 
 | テスト | 走る条件 |
 | --- | --- |
-| 「消せなくても、出力なしで成功する」 | root以外で動かしたとき。rootは権限によらず消せるので、失敗を再現できない |
+| 「消せなくても、出力なしで成功する」 | Windows以外で、root以外で動かしたとき。rootは権限によらず消せて、Windowsは`chmod`で削除を止められないので、失敗を再現できない |
 | 「本物の PowerShell が無操作のミリ秒を返し、dispose で終わる」、「本物の PowerShell が準備に失敗すると、問い合わせが失敗する」 | `powershell.exe`を動かせるとき（WindowsかWSL） |
 
 ### 1.4 ルール
