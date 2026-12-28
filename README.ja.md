@@ -122,4 +122,4 @@ claude plugin update presence-marker@presence-marker
 
 ## ライセンス
 
-[MIT](LICENSE)
+[MIT](LICENSE) © 2026 Masafumi NAKANE
