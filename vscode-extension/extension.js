@@ -70,7 +70,7 @@ class PresenceMarker {
     const { state, tabGroups } = vscode.window;
     const viewType = tabGroups.activeTabGroup.activeTab?.input?.viewType;
     if (!isClaudeInFront({ focused: state.focused, viewType })) {
-      this.#report('info', t('No Claude tab in front. Stopped updating the marker file.'));
+      this.#report('info', t('No Claude Code chat tab in front. Stopped updating the marker file.'));
       return;
     }
 
