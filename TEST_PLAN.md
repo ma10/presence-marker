@@ -63,10 +63,10 @@ mise exec -- npm run package
 
 ### 拡張の確認方法
 
-普段のVS Codeに入れずに、一時プロファイルのウィンドウで動かす。`--folder-uri`は最後に置く（後ろに引数があると、VS Codeが起動しない）。
+普段のVS Codeにインストールせずに、一時プロファイルのウィンドウで動かす。`--folder-uri`は最後に置く（後ろに引数があると、VS Codeが起動しない）。
 
 ```sh
-Code.exe --user-data-dir <一時フォルダー> --extensionDevelopmentPath=<vscode-extension の Windows での場所> \
+Code.exe --user-data-dir <一時フォルダー> --extensionDevelopmentPath=<vscode-extensionのWindowsでの場所> \
   --disable-workspace-trust --new-window [--folder-uri "vscode-remote://wsl+<ディストリビューション><フォルダー>"]
 ```
 
