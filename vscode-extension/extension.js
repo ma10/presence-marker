@@ -42,7 +42,7 @@ class PresenceMarker {
     try {
       await this.#refresh();
     } catch (error) {
-      // 通信の一時的な不調なら次の回で直るので、画面には出さない
+      // 通信の一時的な不調なら次の回で直るので、画面には表示しない
       this.#report('warn', t('Could not update the marker file: {0}', error.message));
     } finally {
       this.#busy = false;

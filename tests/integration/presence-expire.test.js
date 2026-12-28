@@ -39,7 +39,7 @@ function createMarker(name, ageSeconds) {
   return file;
 }
 
-// 出力があると、Claude Code に解釈されたり画面に出たりする
+// 出力があると、Claude Code に解釈されたり画面に表示されたりする
 const silentSuccess = { status: 0, stdout: '', stderr: '' };
 
 describe('presence-expire.sh', () => {
