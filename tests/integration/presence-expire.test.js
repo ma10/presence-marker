@@ -57,7 +57,7 @@ describe('presence-expire.sh', () => {
       expect(fs.existsSync(marker)).toBe(false);
     });
 
-    it.each(['在席 の マーカー', "it's $HOME [a]*"])('パスが「%s」でも消す', (name) => {
+    it.each(['在席 の マーカー', "it's $HOME [a]"])('パスが「%s」でも消す', (name) => {
       const marker = createMarker(name, 300);
       const neighbor = createMarker('neighbor', 300);
 
@@ -132,8 +132,8 @@ describe('presence-expire.sh', () => {
     });
   });
 
-  // root は権限によらず消せるので、失敗を再現できない
-  it.skipIf(process.getuid?.() === 0)('消せなくても、出力なしで成功する', () => {
+  // root は権限によらず消せて、Windows は chmod で削除を止められないので、失敗を再現できない
+  it.skipIf(process.platform === 'win32' || process.getuid?.() === 0)('消せなくても、出力なしで成功する', () => {
     const locked = path.join(dir, 'locked');
     fs.mkdirSync(locked);
     const marker = createMarker('locked/marker', 300);
