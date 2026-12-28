@@ -58,6 +58,8 @@ mise exec -- npm run package
 | Git BashがインストールされていないWindows | 確認できる環境が無い。フックが失敗しても、ツールの呼び出しが止まらないこと（`onFailure`）は、公式の文書だけが根拠 |
 | 期限の境目（ちょうど60秒） | 実行の遅れで結果が変わるので、50秒と65秒で確認する |
 | macOS | 確認できる環境が無い |
+| SSH接続されたWindows | 確認していない。READMEの手順は、SSHの接続先がLinuxの場合だけを対象にしている |
+| Dev Container、Codespaces | 確認できる環境が無い |
 
 ### 拡張の確認方法
 
