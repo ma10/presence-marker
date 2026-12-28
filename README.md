@@ -2,11 +2,11 @@
 
 [日本語](README.ja.md)
 
-Keeps a marker file while you are using a Claude Code chat tab in VS Code on your Windows PC, so that Claude Code can skip push notifications for questions and permission prompts. When you move to another tab, window, or app, or leave your desk, notifications come as usual, so you do not forget that Claude is waiting for you. It works with Claude Code running on a remote host (WSL or SSH) or on the PC itself.
+presence-marker stops Claude Code from sending push notifications for questions and permission prompts while you are using a Claude Code chat tab in VS Code on your Windows PC. To do this, it creates and keeps a marker file, which shows that you are at the chat. Claude Code does not send these notifications while the marker file exists. When you move to another tab, window, or app, or leave your desk, notifications come as usual, so you do not forget that Claude is waiting for you. Claude Code can run either on a remote host (WSL or a Linux host connected over SSH) or on the PC itself.
 
-It has two parts:
+presence-marker has two parts:
 
-- A VS Code extension that runs on your PC. It refreshes the marker file while a Claude Code chat tab is in front and you are using the keyboard or mouse. In a window connected to WSL or SSH the file goes on the remote host; in any other window it goes on your PC.
+- A VS Code extension that refreshes the marker file while a Claude Code chat tab is in front and you are using the keyboard or mouse. The extension itself runs on your PC, but it puts the marker file on the machine where Claude Code runs. That is the remote host if the window is connected to one, and your PC otherwise.
 - A Claude Code plugin that removes the marker file once it is no longer being refreshed, so notifications come back even if the connection drops.
 
 Claude Code itself decides whether to send a notification. It looks for the file named by the `CLAUDE_CLIENT_PRESENCE_FILE` environment variable.
@@ -14,7 +14,8 @@ Claude Code itself decides whether to send a notification. It looks for the file
 ## Requirements
 
 - A Windows PC with VS Code 1.151 or later. On other systems the extension does nothing.
-- Claude Code 2.1.295 or later. You need both the [Claude Code extension for VS Code](https://code.claude.com/docs/en/vs-code) and the `claude` command in your terminal. The extension does not add that command, so [install the CLI](https://code.claude.com/docs/en/setup) too. On Windows, Claude Code also needs Git Bash, which comes with [Git for Windows](https://git-scm.com/downloads/win).
+- Claude Code 2.1.295 or later. You need both the [Claude Code extension for VS Code](https://code.claude.com/docs/en/vs-code) and the `claude` command in your terminal. The extension does not add that command, so [install the CLI](https://code.claude.com/docs/en/setup) too.
+- Git Bash, which comes with [Git for Windows](https://git-scm.com/downloads/win), if you run Claude Code directly on Windows. The plugin uses it to remove old marker files. You do not need it if you run Claude Code only on WSL or a Linux SSH host.
 - [Push notifications](https://code.claude.com/docs/en/remote-control#mobile-push-notifications) already set up in Claude Code.
 
 ## Install
@@ -35,7 +36,7 @@ claude plugin install presence-marker --marketplace "ma10/presence-marker#main"
 
 Add `CLAUDE_CLIENT_PRESENCE_FILE` to `env` in `~/.claude/settings.json`, then restart your Claude Code sessions.
 
-On WSL or an SSH host:
+On WSL or a Linux SSH host:
 
 ```json
 {
@@ -63,9 +64,9 @@ On Windows, replacing `<user>` with your user folder:
 }
 ```
 
-Do the same with any other path you can write to if the host has no `/run/user/<user ID>` directory.
+If the host has no `/run/user/<user ID>` directory, choose another path that you can write to, and set it in both places in the same way.
 
-**If you share one `settings.json` between Windows and a remote host**, it can hold only one of the two paths. Leave the variable out of it and set it in VS Code instead, in the user settings for Windows and in the Remote settings for each host. This reaches Claude Code in the side bar and in editor tabs, but not in the terminal.
+**If you share one `settings.json` between Windows and a remote host**, the file can hold only one of the two paths. In that case, do not set the variable in `settings.json`. Set it in VS Code instead: in the user settings for Windows, and in the Remote settings for each host. The VS Code settings apply to Claude Code in the side bar and in editor tabs, but not to Claude Code in the terminal.
 
 In the Remote settings of a host:
 
@@ -91,7 +92,7 @@ In the user settings on Windows:
 
 Check all three parts:
 
-- **Extension**: open a folder in VS Code, run **Claude Code: Open in New Tab** from the Command Palette, and type something in that tab. Then open the Output panel and choose **Presence Marker**. Within 20 seconds, the last line should say `Updating the marker file`. If it does not, it tells you why.
+- **Extension**: open a folder in VS Code, run **Claude Code: Open in New Tab** from the Command Palette, and type something in that tab. Then open the Output panel and choose **Presence Marker**. Within 20 seconds, the last line should say `Updating the marker file`. If it says something else, that line tells you why the marker file is not being updated.
 - **Plugin**: run `claude plugin list` on the machine where Claude Code runs. It should show `presence-marker@presence-marker` as `enabled`. Without the plugin, nothing removes an old marker file, and notifications stop coming even when you are away.
 - **Marker file path**: ask Claude Code to run `echo "$CLAUDE_CLIENT_PRESENCE_FILE"`. It should print the path from step 3.
 
@@ -100,13 +101,13 @@ You get notifications again for questions and permission prompts that appear mor
 ## Limitations
 
 - Only notifications for questions and permission prompts are skipped.
-- Only chats in editor tabs count. If you use Claude Code only in the side bar or in a terminal, notifications come as usual. While a chat tab is in front, using the side bar or the terminal of the same window counts as using the chat.
+- The extension can tell that you are at a chat only when the chat is open in an editor tab. If you use Claude Code only in the side bar or in a terminal, notifications come as usual. While a chat tab is in front, using the side bar or the terminal of the same window counts as using the chat.
 - While the diff tab that Claude Code opens to ask about an edit is in front, you count as away from the chat. If you look at it for more than about a minute, you may get notifications even though you are at your desk.
 - While you use one chat, notifications are skipped for all chats on the same machine, because they share one marker file.
 - Sessions started with `claude remote-control` (server mode) send notifications even while the marker file exists.
-- If the marker file is still there when a question or permission prompt appears, you may never get a notification for that one, however long you stay away. This applies to anything that appears within about a minute after you leave the Claude Code tab or within about 5 minutes after you stop using your PC, and to anything already on screen when the connection drops.
+- If a question or permission prompt appears while the marker file still exists, you may never get a notification for that question or prompt, however long you stay away. This can happen when it appears within about a minute after you leave the Claude Code tab, when it appears within about 5 minutes after you stop using your PC, or when the connection drops while it is on screen.
 - Claude Code on Windows without Git Bash is not supported. The plugin cannot remove an old marker file there, so notifications may stop coming even when you are away.
-- Not tested: Dev Containers, Codespaces, and Claude Code on macOS.
+- Not tested: Windows SSH hosts, Dev Containers, Codespaces, and Claude Code on macOS.
 
 [SPEC.md](SPEC.md) (in Japanese) describes the behavior in detail.
 
