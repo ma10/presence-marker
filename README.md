@@ -6,7 +6,7 @@ presence-marker stops Claude Code from sending push notifications for questions 
 
 presence-marker has two parts:
 
-- A VS Code extension that refreshes the marker file while a Claude Code chat tab is in front and you are using the keyboard or mouse. The extension itself runs on your PC, but it puts the marker file on the machine where Claude Code runs. That is the remote host if the window is connected to WSL or a Linux SSH host, and your PC otherwise.
+- A VS Code extension that refreshes the marker file while a Claude Code chat tab is in front and you are using the keyboard or mouse. The extension itself runs on your PC, but it puts the marker file on the machine where Claude Code runs. That is the remote host if the window is connected to one, and your PC otherwise.
 - A Claude Code plugin that removes the marker file once it is no longer being refreshed, so notifications come back even if the connection drops.
 
 Claude Code itself decides whether to send a notification. It looks for the file named by the `CLAUDE_CLIENT_PRESENCE_FILE` environment variable.
