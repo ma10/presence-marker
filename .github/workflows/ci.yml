@@ -24,7 +24,7 @@ jobs:
       - run: shellcheck plugin/hooks/presence-expire.sh
       - run: npm run package
 
-  # フックは Git Bash で、拡張は Windows の PowerShell で動くので、Windows でもテストする
+  # フックは Windows では Git Bash で動き、拡張は無操作時間を Windows の PowerShell で調べるので、Windows でもテストする
   windows:
     name: Windows
     runs-on: windows-latest
