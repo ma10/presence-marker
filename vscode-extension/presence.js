@@ -3,7 +3,7 @@
 
 'use strict';
 
-// vscode に依存しない判定。Vitest から直接確かめるために分ける
+// vscode に依存しない判定。Vitest から直接確認するために分ける
 
 const DEFAULT_IDLE_MINUTES = 5;
 const MIN_IDLE_MINUTES = 2;
@@ -18,8 +18,8 @@ const TICK_RANGE_MS = 2 ** 31;
 const CLAUDE_TAB_TYPE = 'claudeVSCodePanel';
 
 /**
- * Claude のチャットのタブを見ているか。
- * 名前は公開された約束ではないので、変われば false になり、通知が来る側に倒れる
+ * Claude Code のチャットのタブを見ているか。
+ * 名前は公開された約束ではないので、変われば false になり、通知が送信される側に倒れる
  */
 function isClaudeInFront({ focused, viewType }) {
   return focused && typeof viewType === 'string' && viewType.endsWith(CLAUDE_TAB_TYPE);
@@ -39,8 +39,8 @@ function normalizeIdleMinutes(value) {
 }
 
 /**
- * マーカーを更新するか。更新をやめてもフックの期限までは在席とみなされるので、
- * その分だけ早くやめて、最後の操作から idleMinutes 以内に不在になるようにする
+ * マーカーを更新するか。更新をやめてもフックの期限までは在席中とみなされるので、
+ * その分だけ早くやめて、最後の操作から idleMinutes 以内に離席中になるようにする
  */
 function shouldRefresh(idleMs, idleMinutes) {
   return idleMs < idleMinutes * 60_000 - EXPIRE_MS;

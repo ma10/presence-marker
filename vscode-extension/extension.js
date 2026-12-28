@@ -12,7 +12,7 @@ const { t } = vscode.l10n;
 /** フックがマーカーを消す期限（60 秒）に、1 回失敗しても間に合う間隔 */
 const INTERVAL_MS = 20_000;
 
-/** Claude のチャットのタブを前面にして操作している間、マーカーを更新し続ける。マーカーは消さない（消すのは Claude Code のプラグインのフック） */
+/** Claude Code のチャットのタブを前面にして操作している間、マーカーを更新し続ける。マーカーは消さない（消すのは Claude Code のプラグインのフック） */
 class PresenceMarker {
   #output;
   #timer;
