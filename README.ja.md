@@ -14,7 +14,8 @@
 ## 必要なもの
 
 - Windows の PC と、VS Code 1.151 以降。ほかの OS の PC では、拡張は何もしません。
-- Claude Code 2.1.295 以降。[VS Code の Claude Code 拡張](https://code.claude.com/docs/en/vs-code)と、ターミナルで使える `claude` コマンドの両方が要ります。拡張だけではこのコマンドは入らないので、[CLI](https://code.claude.com/docs/en/setup) も入れます。Windows で動かすなら、[Git for Windows](https://git-scm.com/downloads/win) に入っている Git Bash も要ります。
+- Claude Code 2.1.295 以降。[VS Code の Claude Code 拡張](https://code.claude.com/docs/en/vs-code)と、ターミナルで使える `claude` コマンドの両方が要ります。拡張だけではこのコマンドは入らないので、[CLI](https://code.claude.com/docs/en/setup) も入れます。
+- Claude Code を Windows で直接動かす場合は、[Git for Windows](https://git-scm.com/downloads/win) に入っている Git Bash。古いマーカーをプラグインが消すために要ります。Claude Code を WSL か SSH の接続先だけで動かすなら、要りません。
 - Claude Code の[プッシュ通知](https://code.claude.com/docs/en/remote-control#mobile-push-notifications)の設定が済んでいること。
 
 ## 導入

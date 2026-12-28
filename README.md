@@ -14,7 +14,8 @@ Claude Code itself decides whether to send a notification. It looks for the file
 ## Requirements
 
 - A Windows PC with VS Code 1.151 or later. On other systems the extension does nothing.
-- Claude Code 2.1.295 or later. You need both the [Claude Code extension for VS Code](https://code.claude.com/docs/en/vs-code) and the `claude` command in your terminal. The extension does not add that command, so [install the CLI](https://code.claude.com/docs/en/setup) too. On Windows, Claude Code also needs Git Bash, which comes with [Git for Windows](https://git-scm.com/downloads/win).
+- Claude Code 2.1.295 or later. You need both the [Claude Code extension for VS Code](https://code.claude.com/docs/en/vs-code) and the `claude` command in your terminal. The extension does not add that command, so [install the CLI](https://code.claude.com/docs/en/setup) too.
+- Git Bash, which comes with [Git for Windows](https://git-scm.com/downloads/win), if you run Claude Code directly on Windows. The plugin uses it to remove old marker files. You do not need it if you run Claude Code only on WSL or an SSH host.
 - [Push notifications](https://code.claude.com/docs/en/remote-control#mobile-push-notifications) already set up in Claude Code.
 
 ## Install
