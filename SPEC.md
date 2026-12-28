@@ -2,7 +2,7 @@
 
 手元の Windows PC で、VS Code の Claude のチャットのタブを前面にして操作している間だけマーカーファイルを置き、Claude Code が質問と承認要求のプッシュ通知を省けるようにする。マーカーを置くのは VS Code 拡張、更新が止まったマーカーを消すのは Claude Code のプラグインで、通知を省くかどうかは Claude Code が決める。
 
-Claude Code は、接続先（WSL・SSH）で動いていても、手元の Windows で動いていてもよい。
+Claude Code は、接続先（WSL または SSH 接続された Linux）で動いていても、手元の Windows で動いていてもよい。
 
 省かれる通知として[公式の文書](https://code.claude.com/docs/en/env-vars)にあるのは、スマートフォンへの通知だけ。PC の Chrome に届く claude.ai からの通知も省かれることを、Claude Code 2.1.358 の質問と承認要求で確かめた。
 
@@ -107,3 +107,5 @@ PreToolUse のフックを 1 つ登録する。`matcher` を書かず、すべ�
 | Windows（Git Bash あり） | 対応。Windows の形式のパスも扱う |
 | Windows（Git Bash なし） | 非対応。古いマーカーを消せない。ツールの呼び出しは止まらない見込み（未確認） |
 | macOS | 未確認（BSD の `stat` の書式は用意してある） |
+
+SSH 接続された Windows、Dev Container、Codespaces では、動作確認していない。`presenceMarker.path` は `/` で始まるパスしか受け付けず、`C:\...` の形のパスは無効になる。

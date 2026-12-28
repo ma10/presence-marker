@@ -2,11 +2,11 @@
 
 [English](README.md)
 
-手元の Windows PC で、VS Code の Claude Code のチャットのタブを操作している間、マーカーファイルを置きます。Claude Code は、マーカーがある間、質問と承認要求のプッシュ通知を省きます。別のタブやウィンドウ、ほかのアプリに移ったときや、席を外したときは、今までどおり通知が来るので、Claude を待たせていることを忘れずに済みます。Claude Code は、接続先（WSL または SSH）で動いていても、手元の PC で動いていても構いません。
+手元の Windows PC で、VS Code の Claude Code のチャットのタブを操作している間、マーカーファイルを置きます。Claude Code は、マーカーがある間、質問と承認要求のプッシュ通知を省きます。別のタブやウィンドウ、ほかのアプリに移ったときや、席を外したときは、今までどおり通知が来るので、Claude を待たせていることを忘れずに済みます。Claude Code は、接続先（WSL または SSH 接続された Linux）で動いていても、手元の PC で動いていても構いません。
 
 次の 2 つで構成します。
 
-- VS Code 拡張: 手元の PC で動きます。Claude Code のチャットのタブが前面にあり、キーボードかマウスを操作している間、マーカーを更新し続けます。WSL か SSH に接続したウィンドウでは接続先に、それ以外のウィンドウでは手元の PC に置きます。
+- VS Code 拡張: 手元の PC で動きます。Claude Code のチャットのタブが前面にあり、キーボードかマウスを操作している間、マーカーを更新し続けます。WSL か SSH 接続された Linux のウィンドウでは接続先に、それ以外のウィンドウでは手元の PC に置きます。
 - Claude Code のプラグイン: 更新が止まったマーカーを消します。接続が切れても、通知は止まったままになりません。
 
 通知を送るかどうかを決めるのは Claude Code です。環境変数 `CLAUDE_CLIENT_PRESENCE_FILE` で指定したファイルがあるかどうかを見ます。
@@ -15,7 +15,7 @@
 
 - Windows の PC と、VS Code 1.151 以降。ほかの OS の PC では、拡張は何もしません。
 - Claude Code 2.1.295 以降。[VS Code の Claude Code 拡張](https://code.claude.com/docs/en/vs-code)と、ターミナルで使える `claude` コマンドの両方が要ります。拡張だけではこのコマンドは入らないので、[CLI](https://code.claude.com/docs/en/setup) も入れます。
-- Claude Code を Windows で直接動かす場合は、[Git for Windows](https://git-scm.com/downloads/win) に入っている Git Bash。古いマーカーをプラグインが消すために要ります。Claude Code を WSL か SSH の接続先だけで動かすなら、要りません。
+- Claude Code を Windows で直接動かす場合は、[Git for Windows](https://git-scm.com/downloads/win) に入っている Git Bash。古いマーカーをプラグインが消すために要ります。Claude Code を WSL か、SSH 接続された Linux だけで動かすなら、要りません。
 - Claude Code の[プッシュ通知](https://code.claude.com/docs/en/remote-control#mobile-push-notifications)の設定が済んでいること。
 
 ## 導入
@@ -36,7 +36,7 @@ claude plugin install presence-marker --marketplace "ma10/presence-marker#main"
 
 `~/.claude/settings.json` の `env` に `CLAUDE_CLIENT_PRESENCE_FILE` を足し、Claude Code のセッションを開き直します。
 
-WSL か SSH の接続先:
+WSL か、SSH 接続された Linux:
 
 ```json
 {
@@ -107,7 +107,7 @@ Windows のユーザー設定:
 - `claude remote-control` で始めたセッション（server mode）では、マーカーがあっても通知が来ます。
 - 質問か承認要求が出た時点でマーカーが残っていると、その通知は、その後席を外したままでも来ないことがあります。Claude Code のタブを離れて約 1 分以内か、PC の操作をやめて約 5 分以内に出たものと、表示中に接続が切れたものが当たります。
 - Git Bash の無い Windows で動く Claude Code には、対応していません。古いマーカーを消せず、席を外しても通知が来なくなることがあります。
-- Dev Container、Codespaces、macOS で動く Claude Code では、確かめていません。
+- SSH 接続された Windows、Dev Container、Codespaces、macOS で動く Claude Code では、確かめていません。
 
 細かい動作は [SPEC.md](SPEC.md) にあります。
 
