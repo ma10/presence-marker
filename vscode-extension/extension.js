@@ -12,7 +12,7 @@ const { t } = vscode.l10n;
 /** フックがマーカーを消す期限（60 秒）に、1 回失敗しても間に合う間隔 */
 const INTERVAL_MS = 20_000;
 
-/** Claude のチャットのタブを前面にして操作している間、マーカーを更新し続ける。マーカーは消さない（消すのは Claude Code のプラグインのフック） */
+/** Claude Code のチャットのタブを前面にして操作している間、マーカーを更新し続ける。マーカーは消さない（消すのは Claude Code のプラグインのフック） */
 class PresenceMarker {
   #output;
   #timer;
@@ -42,7 +42,7 @@ class PresenceMarker {
     try {
       await this.#refresh();
     } catch (error) {
-      // 通信の一時的な不調なら次の回で直るので、画面には出さない
+      // 通信の一時的な不調なら次の回で直るので、画面には表示しない
       this.#report('warn', t('Could not update the marker file: {0}', error.message));
     } finally {
       this.#busy = false;
