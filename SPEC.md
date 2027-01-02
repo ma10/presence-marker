@@ -2,7 +2,7 @@
 
 手元のWindows PCで、VS CodeのClaude Codeのチャットのタブを前面にして操作している間（以下「在席中」）だけ、チャットを使っていることを示すファイル（マーカー）を置き、Claude Codeが質問と承認要求のプッシュ通知を送信しないようにする。マーカーを置くのはVS Code拡張、更新が止まったマーカーを消すのはClaude Codeのプラグインで、通知を送信するかどうかはClaude Codeが決める。
 
-Claude Codeは、接続先（WSLまたはSSH接続されたLinux）で動いていても、手元のPCで動いていてもよい。
+Claude Codeは、接続先（WSL、またはSSH接続されたLinuxかWindows）で動いていても、手元のPCで動いていてもよい。
 
 送信が抑制される通知として[公式の文書](https://code.claude.com/docs/en/env-vars)にあるのは、スマートフォンへの通知だけ。PCのChromeに届くclaude.aiからの通知も抑制されることを、Claude Code 2.1.358の質問と承認要求で確認した。
 
@@ -110,4 +110,4 @@ PreToolUseのフックを1つ登録する。`matcher`を書かず、すべての
 | Windows（Git Bashなし） | 非対応。古いマーカーを消せない。ツールの呼び出しは止まらない見込み（未確認） |
 | macOS | スクリプトの動作は、BSDの`stat`を使う処理を含めてCIで確認している。Claude Codeからの起動は未確認 |
 
-SSH接続されたWindows、Dev Container、Codespacesでは、動作確認していない。
+Dev Container、Codespacesでは、動作確認していない。SSH接続されたWindowsで、ネットワーク上のフォルダー（`\\server\share`）を開いた場合も、確認していない。
