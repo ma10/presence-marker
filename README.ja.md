@@ -66,6 +66,17 @@ Windows（`<user>`は、自分のユーザーフォルダーの名前に置き�
 
 接続先に`/run/user/<ユーザーID>`が無いときも、書き込める別のパスを選び、同じように両方に設定します。
 
+**SSHの接続先がWindowsのとき**は、その接続先のRemote設定に、次の両方を書きます。`presenceMarker.path`が無いと、拡張はマーカーを作りません。
+
+```json
+{
+  "claudeCode.environmentVariables": [
+    { "name": "CLAUDE_CLIENT_PRESENCE_FILE", "value": "C:\\Users\\<user>\\AppData\\Local\\claude-client-present" }
+  ],
+  "presenceMarker.path": "C:\\Users\\<user>\\AppData\\Local\\claude-client-present"
+}
+```
+
 **1つの`settings.json`をWindowsと接続先で共有しているとき**は、どちらかのパスしか書けません。このような場合は、`settings.json`ではなく、VS Codeの設定に書きます。Windowsの分はユーザー設定に、接続先の分はそれぞれのRemote設定に書きます。VS Codeの設定は、サイドバーとエディターのタブで動くClaude Codeには有効ですが、ターミナルで動くClaude Codeには反映されません。
 
 接続先のRemote設定:

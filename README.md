@@ -66,6 +66,17 @@ On Windows, replacing `<user>` with your user folder:
 
 If the host has no `/run/user/<user ID>` directory, choose another path that you can write to, and set it in both places in the same way.
 
+**If the SSH host runs Windows**, put both of these in the Remote settings of that host. Without `presenceMarker.path`, the extension does not create the marker file.
+
+```json
+{
+  "claudeCode.environmentVariables": [
+    { "name": "CLAUDE_CLIENT_PRESENCE_FILE", "value": "C:\\Users\\<user>\\AppData\\Local\\claude-client-present" }
+  ],
+  "presenceMarker.path": "C:\\Users\\<user>\\AppData\\Local\\claude-client-present"
+}
+```
+
 **If you share one `settings.json` between Windows and a remote host**, the file can hold only one of the two paths. In that case, do not set the variable in `settings.json`. Set it in VS Code instead: in the user settings for Windows, and in the Remote settings for each host. The VS Code settings apply to Claude Code in the side bar and in editor tabs, but not to Claude Code in the terminal.
 
 In the Remote settings of a host:

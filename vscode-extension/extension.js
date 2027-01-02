@@ -60,13 +60,7 @@ class PresenceMarker {
     });
     if (target.kind === 'none') return;
     if (target.kind === 'invalid') {
-      const { setting, value, missingEnv } = target;
-      this.#report(
-        'warn',
-        missingEnv === undefined
-          ? t('{0} is not an absolute path: {1}', setting, String(value))
-          : t('{0} contains an unknown environment variable, {1}: {2}', setting, missingEnv, value),
-      );
+      this.#report('warn', invalidMessage(target));
       return;
     }
 
@@ -109,6 +103,21 @@ class PresenceMarker {
     this.#lastState = message;
     this.#output[level](message);
   }
+}
+
+function invalidMessage({ setting, value, missingEnv, needsDrive }) {
+  if (missingEnv !== undefined) {
+    return t('{0} contains an unknown environment variable, {1}: {2}', setting, missingEnv, value);
+  }
+  if (needsDrive) {
+    return t(
+      'The remote host runs Windows. In its Remote settings, set {0} to a path that starts with a drive letter, such as {1}. Current value: {2}',
+      setting,
+      'C:\\Users\\<user>\\AppData\\Local\\claude-client-present',
+      String(value),
+    );
+  }
+  return t('{0} is not an absolute path: {1}', setting, String(value));
 }
 
 function activate(context) {

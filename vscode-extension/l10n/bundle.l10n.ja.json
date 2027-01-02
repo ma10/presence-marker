@@ -2,6 +2,7 @@
   "The previous check has not finished yet. Skipping this one.": "前回の確認が終わっていないため、今回の確認は行いません。",
   "Could not update the marker file: {0}": "マーカーを更新できませんでした: {0}",
   "{0} is not an absolute path: {1}": "{0}が絶対パスではありません: {1}",
+  "The remote host runs Windows. In its Remote settings, set {0} to a path that starts with a drive letter, such as {1}. Current value: {2}": "接続先はWindowsです。接続先のRemote設定で、{0}に、{1}のようにドライブ文字で始まるパスを設定してください。今の値: {2}",
   "{0} contains an unknown environment variable, {1}: {2}": "{0}の環境変数{1}がありません: {2}",
   "No Claude Code chat tab in front. Stopped updating the marker file.": "Claude Codeのチャットのタブが前面に無いので、マーカーの更新を止めました。",
   "No recent input. Stopped updating the marker file.": "操作が無いので、マーカーの更新を止めました。",
