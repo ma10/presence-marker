@@ -66,13 +66,10 @@ On Windows, replacing `<user>` with your user folder:
 
 If the host has no `/run/user/<user ID>` directory, choose another path that you can write to, and set it in both places in the same way.
 
-**If the SSH host runs Windows**, put both of these in the Remote settings of that host. Without `presenceMarker.path`, the extension does not create the marker file.
+**If the SSH host runs Windows**, add the Windows settings shown above to `settings.json` on that host, and give the extension the same path too. Put this in the Remote settings of that host, which you open in the same way as above. Without it, the extension does not create the marker file.
 
 ```json
 {
-  "claudeCode.environmentVariables": [
-    { "name": "CLAUDE_CLIENT_PRESENCE_FILE", "value": "C:\\Users\\<user>\\AppData\\Local\\claude-client-present" }
-  ],
   "presenceMarker.path": "C:\\Users\\<user>\\AppData\\Local\\claude-client-present"
 }
 ```
