@@ -2,7 +2,7 @@
 
 [日本語](README.ja.md)
 
-presence-marker stops Claude Code from sending push notifications for questions and permission prompts while you are using a Claude Code chat tab in VS Code on your Windows PC. To do this, it creates and keeps a marker file, which shows that you are at the chat. Claude Code does not send these notifications while the marker file exists. When you move to another tab, window, or app, or leave your desk, notifications come as usual, so you do not forget that Claude is waiting for you. Claude Code can run either on a remote host (WSL or a Linux host connected over SSH) or on the PC itself.
+presence-marker stops Claude Code from sending push notifications for questions and permission prompts while you are using a Claude Code chat tab in VS Code on your Windows PC. To do this, it creates and keeps a marker file, which shows that you are at the chat. Claude Code does not send these notifications while the marker file exists. When you move to another tab, window, or app, or leave your desk, notifications come as usual, so you do not forget that Claude is waiting for you. Claude Code can run either on a remote host (WSL, or a Linux or Windows host connected over SSH) or on the PC itself.
 
 presence-marker has two parts:
 
@@ -15,7 +15,7 @@ Claude Code itself decides whether to send a notification. It looks for the file
 
 - A Windows PC with VS Code 1.151 or later. On other systems the extension does nothing.
 - Claude Code 2.1.295 or later. You need both the [Claude Code extension for VS Code](https://code.claude.com/docs/en/vs-code) and the `claude` command in your terminal. The extension does not add that command, so [install the CLI](https://code.claude.com/docs/en/setup) too.
-- Git Bash, which comes with [Git for Windows](https://git-scm.com/downloads/win), if you run Claude Code directly on Windows. The plugin uses it to remove old marker files. You do not need it if you run Claude Code only on WSL or a Linux SSH host.
+- Git Bash, which comes with [Git for Windows](https://git-scm.com/downloads/win), if Claude Code runs directly on Windows, either on your PC or on an SSH host. The plugin uses it to remove old marker files. You do not need it if you run Claude Code only on WSL or a Linux SSH host.
 - [Push notifications](https://code.claude.com/docs/en/remote-control#mobile-push-notifications) already set up in Claude Code.
 
 ## Install
@@ -66,6 +66,14 @@ On Windows, replacing `<user>` with your user folder:
 
 If the host has no `/run/user/<user ID>` directory, choose another path that you can write to, and set it in both places in the same way.
 
+**If the SSH host runs Windows**, add the Windows settings shown above to `settings.json` on that host, and give the extension the same path too. Put this in the Remote settings of that host, which you open in the same way as above. Without it, the extension does not create the marker file.
+
+```json
+{
+  "presenceMarker.path": "C:\\Users\\<user>\\AppData\\Local\\claude-client-present"
+}
+```
+
 **If you share one `settings.json` between Windows and a remote host**, the file can hold only one of the two paths. In that case, do not set the variable in `settings.json`. Set it in VS Code instead: in the user settings for Windows, and in the Remote settings for each host. The VS Code settings apply to Claude Code in the side bar and in editor tabs, but not to Claude Code in the terminal.
 
 In the Remote settings of a host:
@@ -107,7 +115,7 @@ You get notifications again for questions and permission prompts that appear mor
 - Sessions started with `claude remote-control` (server mode) send notifications even while the marker file exists.
 - If a question or permission prompt appears while the marker file still exists, you may never get a notification for that question or prompt, however long you stay away. This can happen when it appears within about a minute after you leave the Claude Code tab, when it appears within about 5 minutes after you stop using your PC, or when the connection drops while it is on screen.
 - Claude Code on Windows without Git Bash is not supported. The plugin cannot remove an old marker file there, so notifications may stop coming even when you are away.
-- Not tested: Windows SSH hosts, Dev Containers, Codespaces, and Claude Code on macOS.
+- Not tested: Dev Containers, Codespaces, and Claude Code on macOS.
 
 [SPEC.md](SPEC.md) (in Japanese) describes the behavior in detail.
 

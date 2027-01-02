@@ -46,10 +46,21 @@ function shouldRefresh(idleMs, idleMinutes) {
   return idleMs < idleMinutes * 60_000 - EXPIRE_MS;
 }
 
+/** Windows の絶対パス。ドライブ文字の無いパスは、ドライブの直下からと解釈されるので含めない */
+const DRIVE_PATH = /^[A-Za-z]:[\\/]/;
+
+/** 接続先が Windows か。開いているフォルダーの URI のパスが、/c:/... か //server/share/... になる */
+function isWindowsFolder(uri) {
+  return /^\/([A-Za-z]:)?\//.test(uri.path);
+}
+
+/** Windows の環境変数（%NAME%） */
+const ENV_VAR = /%([^%]+)%/g;
+
 /** Windows の %NAME% を環境変数の値にする。無い変数があれば、最初の名前を missingEnv に入れる */
 function expandEnv(text, env) {
   let missingEnv;
-  const expanded = text.replace(/%([^%]+)%/g, (whole, name) => {
+  const expanded = text.replace(ENV_VAR, (whole, name) => {
     if (env[name] === undefined) missingEnv ??= name;
     return env[name] ?? whole;
   });
@@ -60,18 +71,29 @@ function expandEnv(text, env) {
  * マーカーの置き場所を決める。接続先のあるウィンドウでは接続先、無いウィンドウでは手元の PC に置く。
  *
  * - `{ kind: 'none' }`: 置かない（接続先でフォルダーを開いていない、localPath が空）
- * - `{ kind: 'invalid', setting, value, missingEnv }`: 設定の値が絶対パスでない。
- *   無い環境変数を含むときは、missingEnv にその名前が入る
- * - `{ kind: 'remote', folderUri, path }`: folderUri の接続先の path に置く
+ * - `{ kind: 'invalid', setting, value, missingEnv, unsupportedEnv, needsDrive }`: 設定の値が使えない。
+ *   無い環境変数を含むときは、missingEnv にその名前が入る。
+ *   接続先が Windows で、環境変数を含むときは unsupportedEnv に %NAME% の形で入り、
+ *   ドライブ文字で始まらないときは needsDrive が true になる
+ * - `{ kind: 'remote', folderUri, path }`: folderUri の接続先の path（URI のパスの形）に置く
  * - `{ kind: 'local', path }`: 手元の PC の path に置く
  */
 function resolveTarget({ remoteName, folders, path, localPath, env }) {
   if (remoteName) {
     const folder = folders?.find(({ uri }) => uri.scheme === 'vscode-remote');
     if (!folder) return { kind: 'none' };
-    if (typeof path !== 'string' || !path.startsWith('/')) {
-      return { kind: 'invalid', setting: 'presenceMarker.path', value: path };
+    const invalid = { kind: 'invalid', setting: 'presenceMarker.path', value: path };
+    if (isWindowsFolder(folder.uri)) {
+      if (typeof path !== 'string') return { ...invalid, needsDrive: true };
+      // 接続先の環境変数は読めず、そのまま書くと %NAME% という名前のフォルダーができる
+      const unsupportedEnv = path.match(ENV_VAR)?.[0];
+      if (unsupportedEnv !== undefined) return { ...invalid, unsupportedEnv };
+      // URI のパスの形（/C:/...）で書かれていても受け付ける
+      const drivePath = path.replace(/^\//, '');
+      if (!DRIVE_PATH.test(drivePath)) return { ...invalid, needsDrive: true };
+      return { kind: 'remote', folderUri: folder.uri, path: `/${drivePath.replaceAll('\\', '/')}` };
     }
+    if (typeof path !== 'string' || !path.startsWith('/')) return invalid;
     return { kind: 'remote', folderUri: folder.uri, path };
   }
 
@@ -80,7 +102,7 @@ function resolveTarget({ remoteName, folders, path, localPath, env }) {
   if (typeof localPath !== 'string') return invalid;
   const { expanded, missingEnv } = expandEnv(localPath, env);
   if (missingEnv !== undefined) return { ...invalid, missingEnv };
-  if (!/^[A-Za-z]:[\\/]/.test(expanded)) return invalid;
+  if (!DRIVE_PATH.test(expanded)) return invalid;
   return { kind: 'local', path: expanded };
 }
 

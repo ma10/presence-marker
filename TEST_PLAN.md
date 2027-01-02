@@ -44,7 +44,7 @@ mise exec -- npm run package
 
 | ファイル | 対象と検証内容 |
 | --- | --- |
-| `tests/unit/presence.test.js` | `vscode-extension/presence.js`。Claude Codeのチャットのタブが前面かどうか、応答の解釈（時刻の折り返しを含む）、`idleMinutes`の補正、更新するかどうかの境目、置き場所の決め方（接続先のあるウィンドウと無いウィンドウ、無効なパス） |
+| `tests/unit/presence.test.js` | `vscode-extension/presence.js`。Claude Codeのチャットのタブが前面かどうか、応答の解釈（時刻の折り返しを含む）、`idleMinutes`の補正、更新するかどうかの境目、置き場所の決め方（接続先のあるウィンドウと無いウィンドウ、接続先がWindowsかどうか、無効なパス） |
 | `tests/integration/idle-query.test.js` | `vscode-extension/idle-query.js`。問い合わせと応答の対応、分かれて届いた1行、起動の失敗、途中の終了、本物のPowerShellの応答と終了、準備（`Add-Type`）の失敗 |
 | `tests/integration/presence-expire.test.js` | `plugin/hooks/presence-expire.sh`。期限切れと未来の日時のマーカーを消すこと、期限内のマーカーを残すこと、空白・日本語・記号を含むパス、シンボリックリンク、ディレクトリー、環境変数やマーカーが無い場合。どの場合も、出力なしの終了コード0で終わること |
 
@@ -60,7 +60,7 @@ mise exec -- npm run package
 | Git BashがインストールされていないWindows | 確認できる環境が無い。フックが失敗しても、ツールの呼び出しが止まらないこと（`onFailure`）は、公式の文書だけが根拠 |
 | 期限の境目（ちょうど60秒） | 実行の遅れで結果が変わるので、50秒と65秒で確認する |
 | macOSのClaude Codeからのフックの起動 | 確認できる環境が無い。CIがmacOSで確認するのは、フックのスクリプト（BSDの`stat`を使う処理を含む）だけ |
-| SSH接続されたWindows | 確認していない。READMEの手順は、SSHの接続先がLinuxの場合だけを対象にしている |
+| SSH接続されたWindowsで、ネットワーク上のフォルダー（`\\server\share`）を開いた場合 | 単体テストで、URIのパスが`//server/share/...`になると仮定して確認している。実際のURIの形は確認していない |
 | Dev Container、Codespaces | 確認できる環境が無い |
 
 ### 拡張の確認方法
@@ -83,6 +83,7 @@ Code.exe --user-data-dir <一時フォルダー> --extensionDevelopmentPath=<vsc
 - Claude Codeのチャットのタブを一度も前面にしない間は、`powershell.exe`が起動しない
 - 接続先のあるウィンドウでは、Remote設定の`presenceMarker.path`が使われ、ユーザー設定とフォルダーの設定の値は使われない
 - 接続先の無いウィンドウでは、`presenceMarker.localPath`に置かれる
+- 接続先がWindowsのウィンドウでは、`presenceMarker.path`が既定値のままだと、フォルダーもファイルも作られず、設定のしかたが記録される。`C:\...`の形で設定すると、その場所に置かれる
 - 置き場所が無効なとき、PowerShellを強制終了したとき（Claude Codeのチャットのタブを一度前面にしてから行う）、記録が1回だけ残る
 - VS Codeの表示言語が日本語なら、記録も日本語になる
 - Claude Codeのチャットのタブを一度前面にしてからウィンドウを閉じると、`powershell.exe`が残らない
