@@ -113,6 +113,7 @@ describe('resolveTarget', () => {
         ['C:\\Users\\example\\在席 の マーカー', '/C:/Users/example/在席 の マーカー'],
         ['d:/marker', '/d:/marker'],
         ['/C:/marker', '/C:/marker'],
+        ['C:\\100%\\marker', '/C:/100%/marker'],
       ])('path が %j なら %j に置く', (path, expected) => {
         const target = resolveTarget({ ...windowsBase, path });
 
@@ -124,7 +125,6 @@ describe('resolveTarget', () => {
         ['\\marker'],
         ['C:marker'],
         ['\\\\server\\share\\marker'],
-        ['%LOCALAPPDATA%\\marker'],
         [''],
         [null],
         [['C:\\marker']],
@@ -132,6 +132,17 @@ describe('resolveTarget', () => {
         const target = resolveTarget({ ...windowsBase, path });
 
         expect(target).toEqual({ kind: 'invalid', setting: 'presenceMarker.path', value: path, needsDrive: true });
+      });
+
+      it.each([
+        ['C:\\Users\\%USERNAME%\\marker', '%USERNAME%'],
+        ['/C:/Users/%USERNAME%/marker', '%USERNAME%'],
+        ['%LOCALAPPDATA%\\marker', '%LOCALAPPDATA%'],
+        ['%SystemDrive%\\%USERNAME%\\marker', '%SystemDrive%'],
+      ])('path が %j なら、使えない環境変数 %j を添えて無効にする', (path, unsupportedEnv) => {
+        const target = resolveTarget({ ...windowsBase, path });
+
+        expect(target).toEqual({ kind: 'invalid', setting: 'presenceMarker.path', value: path, unsupportedEnv });
       });
 
       it.each(['/D:/project', '/c:/', '//server/share/project'])('開いているフォルダーが %j でも、Windows とみなす', (path) => {

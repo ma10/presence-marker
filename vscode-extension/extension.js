@@ -105,9 +105,17 @@ class PresenceMarker {
   }
 }
 
-function invalidMessage({ setting, value, missingEnv, needsDrive }) {
+function invalidMessage({ setting, value, missingEnv, unsupportedEnv, needsDrive }) {
   if (missingEnv !== undefined) {
     return t('{0} contains an unknown environment variable, {1}: {2}', setting, missingEnv, value);
+  }
+  if (unsupportedEnv !== undefined) {
+    return t(
+      'On a Windows remote host, {0} cannot contain environment variables ({1}). Set the actual path instead. Current value: {2}',
+      setting,
+      unsupportedEnv,
+      value,
+    );
   }
   if (needsDrive) {
     return t(
