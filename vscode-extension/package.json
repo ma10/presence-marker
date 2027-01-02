@@ -2,7 +2,7 @@
   "name": "presence-marker",
   "displayName": "Presence Marker",
   "description": "%description%",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "ma10",
   "license": "MIT",
   "type": "commonjs",

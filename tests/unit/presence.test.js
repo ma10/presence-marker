@@ -74,7 +74,7 @@ describe('shouldRefresh', () => {
 });
 
 describe('resolveTarget', () => {
-  const remote = { uri: { scheme: 'vscode-remote', authority: 'wsl+example' } };
+  const remote = { uri: { scheme: 'vscode-remote', authority: 'wsl+example', path: '/home/example/project' } };
   const file = { uri: { scheme: 'file' } };
   const base = {
     remoteName: undefined,
@@ -103,6 +103,59 @@ describe('resolveTarget', () => {
       const target = resolveTarget({ ...base, remoteName: 'ssh-remote', folders: [remote], path });
 
       expect(target).toEqual({ kind: 'invalid', setting: 'presenceMarker.path', value: path });
+    });
+
+    describe('接続先が Windows', () => {
+      const windows = { uri: { scheme: 'vscode-remote', authority: 'ssh-remote+example', path: '/c:/Users/example/project' } };
+      const windowsBase = { ...base, remoteName: 'ssh-remote', folders: [windows] };
+
+      it.each([
+        ['C:\\Users\\example\\在席 の マーカー', '/C:/Users/example/在席 の マーカー'],
+        ['d:/marker', '/d:/marker'],
+        ['/C:/marker', '/C:/marker'],
+        ['C:\\100%\\marker', '/C:/100%/marker'],
+      ])('path が %j なら %j に置く', (path, expected) => {
+        const target = resolveTarget({ ...windowsBase, path });
+
+        expect(target).toEqual({ kind: 'remote', folderUri: windows.uri, path: expected });
+      });
+
+      it.each([
+        ['/run/user/1000/claude-client-present'],
+        ['\\marker'],
+        ['C:marker'],
+        ['\\\\server\\share\\marker'],
+        [''],
+        [null],
+        [['C:\\marker']],
+      ])('path が %j なら、ドライブ文字が要ることを添えて無効にする', (path) => {
+        const target = resolveTarget({ ...windowsBase, path });
+
+        expect(target).toEqual({ kind: 'invalid', setting: 'presenceMarker.path', value: path, needsDrive: true });
+      });
+
+      it.each([
+        ['C:\\Users\\%USERNAME%\\marker', '%USERNAME%'],
+        ['/C:/Users/%USERNAME%/marker', '%USERNAME%'],
+        ['%LOCALAPPDATA%\\marker', '%LOCALAPPDATA%'],
+        ['%SystemDrive%\\%USERNAME%\\marker', '%SystemDrive%'],
+      ])('path が %j なら、使えない環境変数 %j を添えて無効にする', (path, unsupportedEnv) => {
+        const target = resolveTarget({ ...windowsBase, path });
+
+        expect(target).toEqual({ kind: 'invalid', setting: 'presenceMarker.path', value: path, unsupportedEnv });
+      });
+
+      it.each(['/D:/project', '/c:/', '//server/share/project'])('開いているフォルダーが %j でも、Windows とみなす', (path) => {
+        const folders = [{ uri: { ...windows.uri, path } }];
+
+        expect(resolveTarget({ ...windowsBase, folders })).toMatchObject({ kind: 'invalid', needsDrive: true });
+      });
+    });
+
+    it.each(['/c/project', '/cd:/project', '/home/c:/project'])('開いているフォルダーが %j なら、Windows とみなさない', (path) => {
+      const folders = [{ uri: { ...remote.uri, path } }];
+
+      expect(resolveTarget({ ...base, remoteName: 'ssh-remote', folders })).toMatchObject({ kind: 'remote', path: base.path });
     });
   });
 
